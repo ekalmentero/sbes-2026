@@ -1,0 +1,106 @@
+category,green_se_principle,description,pattern
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bmemory leak\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bheap (overflow|size|usage|dump|growth|pressure)\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bout[- ]of[- ]memory\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bOOM\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bmemory (consumption|footprint|pressure|spike|usage|bloat)\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bhigh (RAM|memory)\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bmemory (not freed|not released|grows)\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bgarbage collect\w*\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bRAM usage\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bRSS (growth|increase|high)\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bretained (objects?|memory|heap)\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bmemory (retained|unreleased|allocated)\b
+memory_consumption,Energy Efficiency,Issue is about excessive memory use memory leaks heap problems or RAM consumption,\bleakin(g|s)\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bCPU (usage|spike|load|utilization|overhead|consumption|bound)\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bhigh CPU\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bCPU[- ]intensive\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bprocessor (load|usage|overhead)\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\b100%\s*CPU\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bbusy[- ]wait\w*\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bspin(ning)?[- ](loop|lock|wait)\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bthread starvation\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bexcessive (computation|processing|CPU)\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bCPU (pegged|maxed|saturated)\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bhot (loop|path|function)\b
+cpu_consumption,Energy Efficiency,Issue is about high CPU usage processing overhead busy-waiting or CPU spikes,\bpinned (core|thread|CPU)\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\benergy (consumption|efficiency|usage|footprint|aware)\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\bpower (consumption|draw|usage|drain)\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\bbattery (drain|life|usage|consumption|impact)\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\bwatt(s|age)?\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\bjoule\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\bcarbon (footprint|emission|aware)\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\bgreen (software|computing|code|IT)\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\beco[- ]friendly\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\benergy[- ]efficient\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\blow[- ]power (mode|state|device)\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\bpower[- ]hungry\b
+energy_power_usage,Energy Efficiency,Issue is explicitly about energy consumption battery drain power usage or carbon footprint,\bsustainab\w+\b
+computational_overhead,Energy Efficiency,Issue is about unnecessary computational overhead bottlenecks lock contention or hot paths,\bbottleneck\b
+computational_overhead,Energy Efficiency,Issue is about unnecessary computational overhead bottlenecks lock contention or hot paths,\boverhead (is|too|very|high|excessive)\b
+computational_overhead,Energy Efficiency,Issue is about unnecessary computational overhead bottlenecks lock contention or hot paths,\bhigh overhead\b
+computational_overhead,Energy Efficiency,Issue is about unnecessary computational overhead bottlenecks lock contention or hot paths,\bunnecessary overhead\b
+computational_overhead,Energy Efficiency,Issue is about unnecessary computational overhead bottlenecks lock contention or hot paths,\bhot (path|spot|function|loop)\b
+computational_overhead,Energy Efficiency,Issue is about unnecessary computational overhead bottlenecks lock contention or hot paths,\bcontention\b
+computational_overhead,Energy Efficiency,Issue is about unnecessary computational overhead bottlenecks lock contention or hot paths,\block contention\b
+computational_overhead,Energy Efficiency,Issue is about unnecessary computational overhead bottlenecks lock contention or hot paths,\bperformance bottleneck\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\bslow(er|ness|down)?\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\blagg(y|ing)\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\bsluggi(sh|shness)\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\bhang(s|ing|ed)?\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\bfreez(es|ing|ed)\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\bstall(s|ing|ed)?\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\bunresponsive\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\bnot responding\b
+responsiveness_degradation,Sustainable Design,Issue describes unresponsive slow lagging or freezing behavior that wastes CPU cycles,\bblocking (the|main|UI) thread\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bI/O (bottleneck|overhead|bound|intensive|wait)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bdisk (usage|I/O|thrashing|bottleneck)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bnetwork (overhead|usage|traffic|bandwidth|congestion)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bunnecessary (requests?|calls?|queries|fetches?)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bredundant (fetch|call|query|read|write|request)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bexcessive (I/O|reads?|writes?|network|requests?)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bbandwidth (usage|consumption|waste|hog)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\btoo many (requests?|calls?|queries|connections?)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bN\+1 (query|problem|issue)\b
+io_network_overhead,Sustainable Design,Issue is about excessive disk I/O redundant network calls bandwidth waste or storage overhead,\bconnection (pool|leak|exhaustion)\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\bresource (consumption|usage|leak|exhaustion|waste)\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\bresource[- ]intensive\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\bhigh (resource|overhead)\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\boptimize (resource|usage|consumption)\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\bunnecessary (overhead|resource|computation|allocation)\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\befficiency (improvement|issue|concern|gain)\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\boptimization opportunity\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\bfootprint (reduction|too large|high)\b
+general_resource_waste,Sustainable Design,Issue is about general resource waste or efficiency improvement not covered by other categories,\bresource (hungry|hog|heavy)\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bperformance (regression|degradation|drop|issue|problem|cliff)\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bperf (regression|drop|issue|degradation)\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bslowdown\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bthroughput (drop|decrease|degraded|regression)\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bperformance (worse|degraded|dropped|tank\w*)\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bslower than (before|version|previously|expected)\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bregress\w+ in (performance|speed|throughput)\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bspeed regression\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\b\d+x? (slower|faster) than\b
+performance_regression,Life Cycle Assessment,Issue describes a measurable slowdown or throughput drop compared to a previous version,\bperformance (cliff|tank\w*|crater\w*)\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\bhigh latency\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\blatency (spike|issue|problem|increase)\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\bdelay(s|ed|ing)?\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\bresponse time\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\bround[- ]trip (time|latency)\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\bwait time\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\bp99\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\bpercent(ile)? latency\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\btail latency\b
+latency_response_time,Life Cycle Assessment,Issue is about high latency response time increases tail latency or p99 degradation,\btime[- ]to[- ](first[- ]byte|interactive|paint)\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bprofil(e|ing|er)\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bbenchmark(s|ing|ed)?\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bflame ?graph\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bperf (trace|report|stat|record)\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bvalgrind\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bheaptrack\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bpprof\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\basync[- ]profiler\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bYourKit\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bJVisualVM\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bInstruments\.app\b
+profiling_benchmarking,Life Cycle Assessment,Issue involves profiling benchmarking flame graphs or performance measurement tools,\bperf report\b

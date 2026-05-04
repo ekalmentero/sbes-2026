@@ -1,0 +1,2048 @@
+repo,issue_number,issue_url,title,body,matched_keywords,llm_category,llm_confidence,llm_justification,your_category,your_notes
+systemd/systemd,35862,https://github.com/systemd/systemd/issues/35862,"allow configuration of a limit of maximum concurrent active units per slice, and delay of further activation jobs once hit","### Component
+
+systemd
+
+### Is your feature request related to a problem? Please describe
+
+Not exactly.
+
+There are situations that a unit represents a task that should be done after another task and also that only x tasks should run at some time.
+
+Also, in socket units it can be desirable to someone to limit concurrent connections or only allow one connection at a given time.
+
+### Describe the solution you'd like
+
+Units of type pool that are linked to services. Each service could set the amo",delay,general_resource_waste,medium,"This is a feature request for resource management and scheduling mechanisms (pools and queues) to limit concurrent execution and prevent resource overallocation, which addresses general resource efficiency by preventing wasteful over-scheduling of system tasks.",general_resource_waste,
+systemd/systemd,34823,https://github.com/systemd/systemd/issues/34823,TEST-01-BASIC is flaky,"See https://jenkins-systemd.apps.ocp.cloud.ci.centos.org/job/upstream-centos9s/8010/console
+```
+[   78.227994] systemd-update-utmp[903]: Failed to reconnect to system bus, retrying after a slight delay: Connection refused
+[   78.467898] systemd-update-utmp[903]: Bus n/a: changing state UNSET → OPENING
+[   78.468023] systemd-update-utmp[903]: sd-bus: starting bus by connecting to /run/systemd/private...
+[   78.468526] systemd-update-utmp[903]: Bus n/a: changing state OPENING → CLOSED
+[   78",delay,computational_overhead,medium,"The issue describes a flaky test with repeated retry loops and connection failures occurring in rapid succession, indicating unnecessary computational overhead from retry mechanisms with delays that could be optimized.",not_relevant,
+systemd/systemd,32196,https://github.com/systemd/systemd/issues/32196,logind: Observe inhibitors except the desktop daemon's,"### Component
+
+systemd-logind
+
+### Is your feature request related to a problem? Please describe
+
+There is a bug reported against KDE Plasma's power management daemon, PowerDevil, about a manually set ""handle-lid-switch"" inhibitor lock not being respected. This is not an issue with logind, but rather a missing check in PowerDevil itself which can be resolved by properly tracking logind's lid-switch inhibitors.
+
+What complicates the fix is that PowerDevil itself adds a blocking ""handle-li",profile,profiling_benchmarking,medium,"This issue requests better observability of logind's inhibitor tracking mechanism through D-Bus signals and properties, which is fundamentally about measuring and monitoring resource-related states (power management inhibitors) rather than directly addressing energy or performance problems.",profiling_benchmarking,
+systemd/systemd,31589,https://github.com/systemd/systemd/issues/31589,sd_bus_call_async is not thread safe,"### systemd version the issue has been seen with
+
+253.3
+
+### Used distribution
+
+Debian 6.5.13
+
+### Linux kernel version used
+
+6.5.13-1  amd64
+
+### CPU architectures issue was seen on
+
+x86_64
+
+### Component
+
+other
+
+### Expected behaviour you didn't see
+
+    When a multi-thread D-Bus client application try to have one D-Bus
+    connection for each thread, this will lead to some data race when making
+    async sd_bus_* calls.
+    This limitation restricts D-Bus client application's capability of",benchmark,profiling_benchmarking,medium,"The issue references a benchmark test file (test-bus-benchmark.c) and involves running it with sanitizer tools (TSAN) to detect thread safety issues, which is a performance measurement and profiling activity.",not_relevant,
+yugabyte/yugabyte-db,30837,https://github.com/yugabyte/yugabyte-db/issues/30837,"[DocDB] When packed rows are enabled, compaction needs to be aware of pending/delayed unpacked writes in intents","Jira Link: [DB-20744](https://yugabyte.atlassian.net/browse/DB-20744)
+### Description
+
+When packed rows are enabled, compaction needs to be aware of pending/delayed unpacked writes in intents. One possible scenario is #30772 
+
+### Issue Type
+
+kind/bug
+
+### Warning: Please confirm that this issue does not contain any sensitive information
+
+- [x] I confirm this issue does not contain any sensitive information.
+
+[DB-20744]: https://yugabyte.atlassian.net/browse/DB-20744?atlOrigin=eyJpIjoiNWRkNTljN",delayed,not_relevant,medium,"This issue is about a compaction logic bug in a database system regarding packed rows and delayed writes, not about energy efficiency, performance degradation, resource consumption, or sustainability metrics.",not_relevant,
+yugabyte/yugabyte-db,30315,https://github.com/yugabyte/yugabyte-db/issues/30315,Make waiting time configurable for control connection pool,"Jira Link: [DB-20198](https://yugabyte.atlassian.net/browse/DB-20198)
+
+
+[DB-20198]: https://yugabyte.atlassian.net/browse/DB-20198?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",connection pool,not_relevant,medium,"The issue is about making a configuration parameter for connection pool waiting time adjustable, which is a feature request for operational flexibility rather than addressing energy efficiency, performance degradation, or resource consumption problems.",not_relevant,
+yugabyte/yugabyte-db,28988,https://github.com/yugabyte/yugabyte-db/issues/28988,[DocDB] `org.yb.pgsql.TestPgRegressUpdateOptimized#schedule` is flaky,"Jira Link: [DB-18734](https://yugabyte.atlassian.net/browse/DB-18734)
+### Description
+
+This test is currently failing across all build types on jenkins. Does not consistently fail on my dev server, so it may be a slowdown / test infra issue.
+
+### Issue Type
+
+kind/bug
+
+### Warning: Please confirm that this issue does not contain any sensitive information
+
+- [x] I confirm this issue does not contain any sensitive information.
+
+[DB-18734]: https://yugabyte.atlassian.net/browse/DB-18734?atlOrigin=e",slowdown|slowdown,not_relevant,medium,"The issue is about a flaky test that may be caused by slowdown or test infrastructure problems, but it does not describe an actual performance problem, resource consumption issue, or energy efficiency concern in the codebase itself—rather it reports a test reliability problem.",not_relevant,
+yugabyte/yugabyte-db,28695,https://github.com/yugabyte/yugabyte-db/issues/28695,[DocDB] [Table locks] DMLs failed with ERROR: Request id <ID> from client <ID> is too old after network slowdown nemesis,"Jira Link: [DB-18399](https://yugabyte.atlassian.net/browse/DB-18399)
+### Description
+
+Table-level lock stress sample app encountered the following error in one of the runs, where some DML queries failed with this error in 2025.1.1.0-b194.
+
+Test run and logs - https://stress.dev.yugabyte.com/stress_test/3e508e6c-33bc-430f-8c67-97a29a77a657
+
+`ERROR: Request id 550605 from client 69b8d4a6-71a9-49e0-ae43-11362605b208 is too old (now=1758719794774559, start_time=1758719131289177, request timeout 66",slowdown|slowdown,latency_response_time,medium,"The issue describes DML queries failing due to requests becoming 'too old' after network slowdown, indicating increased latency/response time degradation caused by the nemesis (network slowdown) that exceeds the request timeout threshold.",latency_response_time,
+yugabyte/yugabyte-db,28283,https://github.com/yugabyte/yugabyte-db/issues/28283,Conn mgr gets hang up with max_client_routing limit hit messages,"Jira Link: [DB-17967](https://yugabyte.atlassian.net/browse/DB-17967)
+
+
+[DB-17967]: https://yugabyte.atlassian.net/browse/DB-17967?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",hang,responsiveness_degradation,medium,"The issue describes a connection manager 'hang up' when max_client_routing limits are hit, indicating unresponsive behavior that blocks client connections and wastes system resources.",not_relevant,
+yugabyte/yugabyte-db,28080,https://github.com/yugabyte/yugabyte-db/issues/28080,YSQL Connection Manager - Handle/fix timeout cascade when there is an auth slowdown,"Jira Link: [DB-17712](https://yugabyte.atlassian.net/browse/DB-17712)
+
+
+[DB-17712]: https://yugabyte.atlassian.net/browse/DB-17712?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",slowdown|slowdown,responsiveness_degradation,medium,"The issue describes a timeout cascade triggered by authentication slowdown in the YSQL connection manager, which is fundamentally about handling degraded responsiveness and preventing cascading failures when a subsystem experiences slowdown.",responsiveness_degradation,
+yugabyte/yugabyte-db,28038,https://github.com/yugabyte/yugabyte-db/issues/28038,[DocDB][Table locks] Object Lock Manager Shutdown error while executing DML/DDL query post network slow down nemesis,"Jira Link: [DB-17661](https://yugabyte.atlassian.net/browse/DB-17661)
+### Description
+
+Version: 2.27.0.0-b324
+Logs: Added in Jira comments
+
+One of the stress tests encountered the following error while running cross-DB DDLs and DMLs(1 ddl per db) with transactional and table-level locks, following a network slowdown nemesis. We also observed a core dump (Same as ) [GH28031](https://github.com/yugabyte/yugabyte-db/issues/28031) about 6 minutes after this issue, so I’m assuming it’s unrelated.
+``",slow|slowdown,performance_regression,medium,"The issue describes a failure ('Object Lock Manager Shutdown' error) triggered during DML/DDL execution following a network slowdown event, indicating a performance/reliability degradation compared to normal operation conditions.",performance_regression,
+yugabyte/yugabyte-db,27945,https://github.com/yugabyte/yugabyte-db/issues/27945,Effect of ALTER ROLE .. SET GUC is not visible in sessions on a different db,"Jira Link: [DB-17560](https://yugabyte.atlassian.net/browse/DB-17560)
+
+I'm seeing wrong behaviour of ALTER ROLE <role> SET <var> = <val> command in Yugabyte compared to what Postgres expects.
+
+The test is simple. Run the following commands in a fresh cluster (created with ybd --sj && ./bin/yugabyted destroy && ./bin/yugabyted start --listen=127.0.0.1 --ui false)
+
+# Create users and db
+./bin/ysqlsh -U yugabyte -d yugabyte -c 'CREATE ROLE user1 WITH login'
+./bin/ysqlsh -U yugabyte -d yugabyte -c '",delay,latency_response_time,medium,"The issue describes a delay in visibility of configuration changes across database sessions, with the correct behavior appearing only after 10 minutes, which represents a latency/response time degradation compared to PostgreSQL's immediate consistency.",not_relevant,
+yugabyte/yugabyte-db,27434,https://github.com/yugabyte/yugabyte-db/issues/27434,Improve memory dashboard charts for Postgres memory usage,"Jira Link: [DB-16973](https://yugabyte.atlassian.net/browse/DB-16973)
+
+
+[DB-16973]: https://yugabyte.atlassian.net/browse/DB-16973?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",memory usage,not_relevant,medium,"The issue is about improving dashboard charts for visualizing Postgres memory usage, which is a UI/monitoring improvement task rather than an actual memory consumption problem or performance issue.",not_relevant,
+redis/redis,13389,https://github.com/redis/redis/issues/13389,[BUG] Possibly only documentation: why is ZPOPMIN time complexity higher than ZRANGE+ZREMRANGEBYRANK?,"**Describe the bug**
+
+https://redis.io/docs/latest/commands/zpopmin/ has a time complexity of `O(log(N)*M)` 
+While https://redis.io/docs/latest/commands/zremrangebyrank/ + https://redis.io/docs/latest/commands/zrange/ (combined) have `2*O(log(N)+M)`
+
+This means that for all practical use cases (unless you have really low number of N/keys in redis) using the zpopmin is slower than running both commands.
+
+Is this true or is the documentation wrong? Why is that the case? (since they do the s",slower,latency_response_time,medium,"The issue questions why ZPOPMIN has higher time complexity O(log(N)*M) compared to alternative command combinations O(2*log(N)+M), directly addressing response time and latency concerns for practical use cases.",latency_response_time,
+redis/redis,10692,https://github.com/redis/redis/issues/10692,[BUG] Redis 6.2.7 test case failure,"1. In Redis 6.2.7, the following test case fails often while running `make test OR ./runtest --tls`. However, sometimes the test case succeeded without any issues. 
+
+When I checked the stdout file **STACK TRACE** was available. So it seems the **STACK TRACE**  was not available at the time of assertion.
+
+```
+if {!$::valgrind} {
+        set server_path [tmpdir server1.log]
+        start_server [list overrides [list dir $server_path]] {
+            test ""Crash report generated on SIGABRT"" ",valgrind,profiling_benchmarking,medium,"The issue involves a test case that uses valgrind (a memory profiling/debugging tool) and checks for stack trace generation during crash scenarios, which relates to performance measurement and resource consumption assessment tools.",profiling_benchmarking,
+redis/redis,9693,https://github.com/redis/redis/issues/9693,[BUG] Data loss when performing a graceful master shutdown under high load,"**Describe the bug**
+
+A master Redis instance replicating to a replica instance will not successfully perform a graceful shutdown (such as triggered by SIGTERM) in the presence of TCP congestion or CPU overload, losing significant portions of the data offset between the master and replica. This appears to be due to incomplete socket handling.
+
+**To reproduce**
+
+To reproduce I ran experiments with a low-powered computer as the replica, a larger computer running the master, and hacked up a s",slower,general_resource_waste,medium,"The issue describes data loss during graceful shutdown under high load due to incomplete socket handling and TCP congestion, which is a resource management problem related to inefficient handling of network I/O and system resources rather than fitting into more specific categories like latency, CPU, or memory consumption.",general_resource_waste,
+redis/redis,9647,https://github.com/redis/redis/issues/9647,"[BUG] Cluster replica(s) dead loop on ""Failed trying to load the MASTER synchronization DB from disk""","**Describe the bug**
+
+I made a cluster work on 5 masters and 5 replicas.
+if I use the command **--repl-diskless-load swapdb** then it's working
+( I stopped using swapdb due to playing on https://github.com/RediSearch/RSCoordinator this module does not handle read error )
+when I switch to **--repl-diskless-sync yes --repl-diskless-sync-delay 5** and **--repl-diskless-load disabled**
+sometime it work, sometime it's not.
+
+**8:S 18 Oct 2021 16:49:21.572 # Failed trying to load the MASTER syn",delay,computational_overhead,medium,"The issue describes a dead loop where cluster replicas repeatedly fail to load the master synchronization DB from disk at regular intervals (approximately every 5 seconds), causing unnecessary computational overhead and resource waste due to continuous retry attempts.",not_relevant,
+redis/redis,8024,https://github.com/redis/redis/issues/8024,"[BUG] TimeoutStartSec and TimeoutStopSec values are valid, but redis still warns","**OS**: CentOS 8.2
+**Redis**: v6.0.9
+Redis is installed via remi repo.
+
+This is my service file for systemd:
+
+```bash
+[root@test ~]# cat /etc/systemd/system/redis-server.service
+[Unit]
+Description=Advanced key-value store
+Wants=network-online.target
+After=network-online.target
+Documentation=http://redis.io/documentation, man:redis-server(1)
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/redis-server /etc/redis.conf --supervised systemd --daemonize no
+ExecStop=/bin/kill -s TERM $MAINP",memory usage,not_relevant,medium,"This issue is about systemd service configuration and timeout warnings, not about actual memory consumption, energy efficiency, or performance degradation of the Redis application itself.",not_relevant,
+redis/redis,7462,https://github.com/redis/redis/issues/7462,Random Connection refused issue,"Version: redis_version:4.0.9, redis-py version = '3.5.3'
+Platform: What platform / version? (python 3.6.6, Ubuntu 18.04.3 LTS, Amazon EC2)
+
+Description: I am using redis-py to connect to a local redis. There are many different threads and independent process that connects to redis (the number of clients should still be small < 10). At random points, I keep getting connection refused error.
+""Error 111 connecting to 127.0.0.1:6379. Connection refused.""
+This is not reproducible consistently. C",connection pool,general_resource_waste,medium,"The issue describes random connection refused errors in a connection pool under concurrent access patterns, which suggests potential resource management inefficiency or connection pool exhaustion/mismanagement rather than a specific energy, performance regression, or latency problem.",general_resource_waste,
+rust-lang/rust,150773,https://github.com/rust-lang/rust/issues/150773,Missing tracking issue and label for `multiple_supertrait_upcastable`,"### Location (URL)
+
+https://github.com/rust-lang/rust/issues
+https://github.com/rust-lang/rfcs
+
+### Summary
+
+The `multiple_supertrait_upcastable` feature gate is used to gate the allowed-by-default [lint of the same name]. Both were added in #105484. The lint is used within the compiler, but I've also seen it used in the wild. The wording of the lint explanation:
+
+```text
+To support upcasting with multiple supertraits, we need to store multiple vtables and
+this can result in extra space overhead",overhead is,general_resource_waste,medium,"The issue discusses a lint that warns about space overhead from storing multiple vtables in multiple supertrait upcasting scenarios, which is a resource efficiency concern not fitting the more specific categories.",general_resource_waste,
+rust-lang/rust,150050,https://github.com/rust-lang/rust/issues/150050,riscv64: miri test: error: unsupported operation: inline assembly is not supported,"<!--
+Thank you for filing a bug report! 🐛 Please provide a short summary of the bug,
+along with any information you feel relevant to replicating the bug.
+-->
+
+When run `./x test --stage 2 src/tools/miri/cargo-miri` on riscv64, got:
+
+```rust
+  Compiling cargo-miri-test v0.1.0 (/home/jenkins/rust/src/tools/miri/test-cargo-miri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.78s
+     Running unittests src/main.rs (build/riscv64gc-unknown-linux-gnu/stage3-tools/riscv64gc-unkno",profile,profiling_benchmarking,medium,"This is a test infrastructure issue involving Miri (an interpreter for Rust's mid-level intermediate representation) that reports unsupported operations during test execution, which relates to performance assessment and testing tools rather than actual resource consumption.",profiling_benchmarking,
+rust-lang/rust,148594,https://github.com/rust-lang/rust/issues/148594,pclmulqdq is not detected under -Ctarget-cpu=x86-64-v3 with Miri,"When I run this code:
+```rust
+fn main() {
+    println!(""{}"", is_x86_feature_detected!(""pclmulqdq""));
+    println!(""{}"", is_x86_feature_detected!(""sse4.1""));
+}
+```
+With Miri, enabling target-cpu=x86-64-v3:
+```
+$ MIRIFLAGS=-Ctarget-cpu=x86-64-v3 cargo +nightly miri run
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `/home/ben/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/cargo-miri runner target/miri/x86_64-unknown-linux-gnu/debug/scratch`
+false
+true",profile,profiling_benchmarking,medium,"This issue is about detecting CPU feature flags (pclmulqdq, sse4.1) under specific profiling/testing conditions (Miri with target-cpu specification) rather than being about actual resource consumption or performance degradation.",profiling_benchmarking,
+rust-lang/rust,147865,https://github.com/rust-lang/rust/issues/147865,Using `#[inline(always)]` and `become` together leads to LLVM failure,"### Code
+
+```Rust
+Placeholder, I am trying to make a minimal example that reproduces the bug
+```
+
+A more messy example is here: https://github.com/InvalidPathException/wagmi/blob/tail/src/instance.rs
+This code does not compile, at lines 315 or 1420, if you remove one of the #[inline(always)] it will compile.
+
+**Edit: No, must remove line 1420.**
+
+And this is not the entire problem, seems like we are having subtle ABI mismatches everywhere
+```bash
+60076:  musttail call void %handler.i(ptr noalias",profile,profiling_benchmarking,medium,"This issue involves compiler optimization directives (#[inline(always)] and tail call optimization) causing LLVM failures, which relates to performance measurement and optimization assessment rather than direct resource consumption.",not_relevant,
+rust-lang/rust,143115,https://github.com/rust-lang/rust/issues/143115,Tracking issue for release notes of #140525: Use lld by default on `x86_64-unknown-linux-gnu` stable,"
+This issue tracks the release notes text for #140525.
+
+cc @lqd, @petrochenkov -- original issue/PR authors and assignees for drafting text
+
+See the forge.rust-lang.org chapter about [release notes](https://forge.rust-lang.org/release/release-notes.html#preparing-release-notes) for an overview of how the release team makes use of these tracking issues.
+
+### Release notes text
+
+This section should be edited to specify the correct category(s) for the change, with succinct description(s) of what ch",benchmark,profiling_benchmarking,medium,"This issue tracks a compiler change to use LLD as the default linker on x86_64-unknown-linux-gnu, with explicit mention that it should result in 'much better linking performance,' which relates to performance measurement and assessment of resource consumption improvements.",not_relevant,
+curl/curl,19235,https://github.com/curl/curl/issues/19235,test776: NTLM test flaky in valgrind tests,"### I did this
+
+Observing frequent fails in valgrind jobs for test:
+```
+FAIL 776: 'HTTP with NTLM with too long NTMLv2 ntresplen' HTTP, HTTP GET, HTTP NTLM auth, NTLM
+```
+
+It's not a valgrind failure as far as I can tell, it rather looks like a timing
+issue, triggered by the slower valgrind runs?
+
+CM openssl -O3 libssh valgrind:
+https://github.com/curl/curl/actions/runs/18785192719/job/53601530909?pr=16973 (PR)
+
+CM openssl libssh2 sync-resolver valgrind:
+https://github.com/curl/curl/actions/runs",slower|valgrind,profiling_benchmarking,medium,"The issue describes test failures observed specifically during valgrind profiling runs, triggered by the slower execution under valgrind's memory instrumentation, making it a profiling/benchmarking-related issue rather than a direct resource consumption problem.",profiling_benchmarking,
+curl/curl,16047,https://github.com/curl/curl/issues/16047,"TCP connection broken by TLS ""Close Notify"" while doing NTLM","### I did this
+
+Something about Jetty 12 TLS is causing curl to break the TCP connection during the NTLM ""handshake"".
+
+The specific command is: 
+
+linux$ SSLKEYLOGFILE=sslkeylog.txt curl -k --max-redirs 2 --http1.1 --ntlm --user 'username:password' https://as1.mega.corp:8443/
+
+So it's doing NTLM which requires a persistent connection because it's a 2 request ""handshake"" with a 401 in between (usually it's 3 but curl just submits the NTLMSSP_NEGOTIATE_MESSAGE straight away).
+
+It works with Jetty 1",delayed,latency_response_time,medium,"The issue describes a timing-sensitive problem where TLS 'Close Notify' messages are occasionally delayed long enough to affect NTLM handshake success, indicating a latency/response time degradation between Jetty 10 and Jetty 12 that impacts protocol behavior.",latency_response_time,
+curl/curl,13829,https://github.com/curl/curl/issues/13829,WebSocket Failure Doesnt Clear socket.,"### I did this
+
+```
+for (int i = 0; i < 1000; i++) // Example loop running 10 iterations
+{
+    Console.WriteLine($""Iteration {i + 1}"");
+    IntPtr curl = LibCurl.curl_easy_init();
+    if (curl == IntPtr.Zero)
+    {
+        Console.WriteLine(""Failed to initialize libcurl"");
+        continue;
+    }
+
+    LibCurl.curl_easy_setopt(curl, LibCurl.CURLoption.CURLOPT_URL, ""wss://123.com"");
+    LibCurl.curl_easy_setopt(curl, LibCurl.CURLoption.CURLOPT_CONNECT_ONLY, 2L);
+
+    CURLcode result ",delay,general_resource_waste,medium,"The issue describes a resource leak where WebSocket failures don't properly clean up the socket, causing accumulated resource waste across loop iterations; this is about inefficient resource management rather than a specific energy/performance metric.",general_resource_waste,
+libuv/libuv,2822,https://github.com/libuv/libuv/issues/2822,Usability of UV_UDP_RECVMMSG,"While writing [a test case for UV_UDP_RECVMMSG](https://github.com/libuv/libuv/pull/2818) and thinking about [how to bind uv_udp_init_ex in a garbage collected language](https://github.com/luvit/luv/pull/487), I'm realizing that users of libuv will likely need some way of knowing whether or not `mmsg` is actually used/supported at buffer-allocation-time, due to how `UV_UDP_RECVMMSG` relies on buffer allocation size as mentioned [in this comment](https://github.com/libuv/libuv/pull/2818#issuecomm",garbage collected,general_resource_waste,medium,"The issue discusses optimizing buffer allocation strategy for UDP message receiving based on platform support for recvmmsg, which is about avoiding wasteful over-allocation of memory buffers when multi-message support is unavailable.",not_relevant,
+libuv/libuv,1701,https://github.com/libuv/libuv/issues/1701,Don’t crash on resource exhaustion,There are several places where libuv can crash due to resource exhaustion.  These should be replaced by proper error handling.,resource exhaustion,general_resource_waste,medium,"The issue describes crashes due to resource exhaustion in libuv and the need for proper error handling, which is a general resource management concern not specific to memory, CPU, I/O, or other narrower categories.",general_resource_waste,
+libuv/libuv,1228,https://github.com/libuv/libuv/issues/1228,send_handle of uv_write2,"### 1. Connections cannot be closed properly on client side as supposed by calling uv_close in uv_write_cb on server side
+Attached code is based on an echo server which can be run in either single thread mode and multiple thread mode(using uv_write2). I just changed the base code to a echo & close server that means a connection will be closed immediately after something is echoed back to client. The code can be run in 2 ways as follows:
+./libuvecho
+./libuvecho single
+
+Test methods: 
+1. Run",valgrind,memory_consumption,medium,"The issue describes connection lifecycle management problems and references valgrind warnings, which typically indicate memory leaks or improper memory handling when connections are not properly closed in multi-threaded scenarios using uv_write2.",memory_consumption,
+libuv/libuv,1132,https://github.com/libuv/libuv/issues/1132,Check noatime in uv__make_pipe,"In the skip condition， only check nonblocking。 I think that using pipe with atime is high overhead.
+So Should libuv  check it in uv__make_pipe?",high overhead|high overhead,computational_overhead,medium,"The issue identifies that pipe creation with atime (access time tracking) causes high overhead and proposes checking/optimizing this in uv__make_pipe, which is a computational efficiency concern related to unnecessary filesystem metadata operations.",computational_overhead,
+libuv/libuv,634,https://github.com/libuv/libuv/issues/634,win: fs.watch on a directory omits path for removed and renamed paths,"Apologies for the spew of fs.watch related issues in the last few days, hopefully this will be the last. The recent recursive watch support for Windows has otherwise been working well and is appreciated.
+
+I think it's a known issue that if a file is deleted on Windows, an event is fired with a `NULL` path. If I recall correctly, this was by design, because ReadDirectoryChangesW might give a long form or an 8.3 short name for deleted paths and we wanted to avoid introducing an 8.3 short name some",delayed,general_resource_waste,medium,"The issue describes an inefficient file system event handling mechanism that requires expensive additional scanning operations to determine the location of deleted files, which wastes computational resources and makes the backup tool less efficient.",general_resource_waste,
+libuv/libuv,390,https://github.com/libuv/libuv/issues/390,Add the ability to pass a uv_handle_t to a new event loop,"Copying this issue that is over a year old from the old Joyent repository:
+https://github.com/joyent/libuv/issues/1301
+
+It would be really great to avoid having to implement the complexity of https://github.com/joyent/libuv/blob/master/test/benchmark-multi-accept.c and avoid sending over IPC to load balance on other event loops. I find this code hard to follow and it's the part I struggle with the most out of all my libuv calling code.
+
+Potentially latency can be improved if this isn't done over",benchmark,profiling_benchmarking,medium,"The issue references a benchmark file (benchmark-multi-accept.c) and discusses performance measurement and optimization of event loop load balancing, though the primary concern is architectural design rather than direct benchmarking.",latency_response_time,
+openssl/openssl,23177,https://github.com/openssl/openssl/issues/23177,Inconsistent value returned for `siglen` from EVP_DigestSign for EC,"<!--
+Thank you for your bug report. If this is your first one,
+please take the time to read the following lines before posting it.
+
+NOTE:
+
+    If you're asking about how to use OpenSSL, this isn't the right
+    forum.  Please see our User Support resources:
+    https://github.com/openssl/openssl/blob/master/SUPPORT.md
+
+Please remember to tell us in what OpenSSL version you found the issue.
+
+For build issues:
+
+    If this is a build issue, please include the configuration output
+  ",memory allocated,not_relevant,medium,"The issue appears to be about inconsistent return values from an EVP_DigestSign function call, which is a functional/correctness bug rather than a resource efficiency, performance, or energy consumption problem.",not_relevant,
+openssl/openssl,22551,https://github.com/openssl/openssl/issues/22551,QUIC: s_client breaks when piping large amounts of data,"If I pipe `/dev/urandom` to `s_client -quic` it breaks, because the call to `user_data_add` fails.
+
+Repro (master):
+
+```
+cat /dev/urandom | ./apps/openssl s_client -connect=$SERVER:8185 -quic -alpn dummy
+```
+
+where `$SERVER` is a quic-go instance running [this code](https://gist.github.com/hlandau/1c2068653c15af8db305e9641406e8f2).
+
+It works if I just type lines of text into it (you will see the text come out on the other side if you remove `>/dev/null`) &mdash; it seems to be an issue",hanging,computational_overhead,medium,"The issue describes a failure when processing large amounts of piped data rapidly through s_client, where `user_data_add` fails under high-speed input conditions, suggesting a bottleneck or overhead in handling fast data streams that needs optimization.",computational_overhead,
+openssl/openssl,22437,https://github.com/openssl/openssl/issues/22437,quic client fuzzer hang #3,"A new hang has been found with the quic-client fuzzer. This is different to #22412 and #22427.
+
+Corpora file:
+[hang3.gz](https://github.com/openssl/openssl/files/13040530/hang3.gz)
+",hang,responsiveness_degradation,medium,"A 'hang' in a QUIC client fuzzer indicates the program becomes unresponsive or freezes, which is a responsiveness degradation issue that wastes CPU cycles or degrades user experience.",responsiveness_degradation,
+spring-projects/spring-framework,35678,https://github.com/spring-projects/spring-framework/issues/35678,Errors during multi-part form request stream closes response stream without an error,"<!--
+
+Have you considered asking for help on stackoverflow.com?
+
+** Bug Reports **
+Please submit issues against OSS supported versions, see https://spring.io/projects/spring-framework#support
+Please provide a minimal sample application that reproduces the problem for faster issue triage.
+
+** Enhancements requests **
+Before explaining how you would like things to work,
+please describe a concrete use case for this feature and how you have tried to solve this so far.
+
+-->
+# Description
+
+Hi folks,
+T",slow,not_relevant,medium,"The issue describes a bug with multi-part form request handling where response streams close unexpectedly, but the provided text is incomplete and does not contain information about energy consumption, performance degradation, resource efficiency, or benchmarking—it appears to be a functional correctness bug unrelated to sustainability concerns.",not_relevant,
+spring-projects/spring-framework,35516,https://github.com/spring-projects/spring-framework/issues/35516,QUIC Support for HTTP3 in WebClient,"📝 Proposal: Add QUIC (HTTP/3) Support to Spring WebClient
+------
+# 🎯 Motivation
+
+QUIC is the transport protocol behind HTTP/3, offering:
+
+Faster connection setup (0-RTT)
+
+Stream multiplexing without head-of-line blocking
+
+Built-in TLS 1.3 encryption
+
+Better performance on mobile and lossy networks
+
+Spring WebClient currently supports HTTP/1.1 and HTTP/2 via Reactor Netty. Adding QUIC support would future-proof the framework and enable high-performance reactive clients for modern web services.
+
+#",Benchmark,profiling_benchmarking,medium,"This issue proposes adding QUIC/HTTP/3 support to Spring WebClient, which is motivated by performance improvements (faster connection setup, multiplexing, better mobile performance) but is fundamentally a feature proposal for performance measurement and assessment rather than addressing an existing resource efficiency problem.",profiling_benchmarking,
+spring-projects/spring-framework,35502,https://github.com/spring-projects/spring-framework/issues/35502,Investigate options for modular Spring AOT,"This sub-issue intends to investigate how to make Spring AOT more modular in Spring Framework 7 by allowing to chose at Spring Framework level which optimizations are enabled and which are not.
+
+A proof-of-concept has been built (see related [framework branch](https://github.com/sdeleuze/spring-framework/commit/modular-spring-aot), [boot branch](https://github.com/sdeleuze/spring-boot/commit/modular-spring-aot)).
+
+It introduces a new `GeneratedArtifact` enumeration that allows to identify what k",profile,profiling_benchmarking,medium,"This issue is about investigating and measuring Spring AOT optimizations through modularity, which relates to assessing and choosing which performance optimizations to enable—a profiling and measurement concern rather than directly addressing a resource consumption problem.",profiling_benchmarking,
+spring-projects/spring-framework,34170,https://github.com/spring-projects/spring-framework/issues/34170,StackOverflowError in ReflectionUtils during AOT Compilation,"I am encountering a StackOverflowError during native image generation in a Spring Boot application when I ran command `mvn -Pnative spring-boot:build-image -DskipTests`
+
+The error seems related to recursive reflection calls in ReflectionUtils and BeanValidationBeanRegistrationAotProcessor. 
+
+Spring boot version 3.4.0
+
+`
+28-12-2024 12:10:11.575 [trace_id= span_id=] [background-preinit] INFO  o.h.validator.internal.util.Version.<clinit> - HV000001: Hibernate Validator 8.0.1.Final
+28-12-202",profile,profiling_benchmarking,medium,"This issue involves diagnosing a StackOverflowError during AOT compilation through reflection analysis and stack trace examination, which is a form of performance/resource problem investigation and measurement, though it could also be characterized as a computational overhead issue related to recursive calls.",not_relevant,
+golang/go,77781,https://github.com/golang/go/issues/77781,runtime: livelock during SIGPROF / copystack race,"### Go version
+
+go version go1.26.0 linux/amd64 - also arm64
+
+### Output of `go env` in your module/workspace:
+
+```shell
+AR='ar'
+CC='gcc'
+CGO_CFLAGS='-O2 -g'
+CGO_CPPFLAGS=''
+CGO_CXXFLAGS='-O2 -g'
+CGO_ENABLED='0'
+CGO_FFLAGS='-O2 -g'
+CGO_LDFLAGS='-O2 -g'
+CXX='g++'
+GCCGO='gccgo'
+GO111MODULE=''
+GOAMD64='v1'
+GOARCH='amd64'
+GOAUTH='netrc'
+GOBIN=''
+GOCACHE='/home/ubuntu/.cache/go-build'
+GOCACHEPROG=''
+GODEBUG=''
+GOENV='/home/ubuntu/.config/go/env'
+GOEXE=''
+GOEXPERIMENT=''
+GOFIPS140='off'
+GOFLAGS=''
+GOG",hang|profiling,profiling_benchmarking,medium,"The issue title mentions SIGPROF (Go's profiling signal) and involves runtime stack copying behavior, which relates to performance measurement and profiling infrastructure, though the core problem appears to be a responsiveness/livelock issue caused by deeply nested contexts.",profiling_benchmarking,
+golang/go,76716,https://github.com/golang/go/issues/76716,"cmd/trace: goroutine analysis view attributes time to ""Unknown time""","### Go version
+
+1.25.3 Linux
+
+### Output of `go env` in your module/workspace:
+
+```shell
+% go1.25.3 env
+AR='ar'
+CC='clang'
+CGO_CFLAGS='-O2 -g'
+CGO_CPPFLAGS=''
+CGO_CXXFLAGS='-O2 -g'
+CGO_ENABLED='1'
+CGO_FFLAGS='-O2 -g'
+CGO_LDFLAGS='-O2 -g'
+CXX='clang++'
+GCCGO='gccgo'
+GO111MODULE=''
+GOARCH='arm64'
+GOARM64='v8.0'
+GOAUTH='netrc'
+GOBIN=''
+GOCACHE='/Users/davidgrant/Library/Caches/go-build'
+GOCACHEPROG=''
+GODEBUG=''
+GOENV='/Users/davidgrant/Library/Application Support/go/env'
+GOEXE=''
+GOEXPERIMENT=''
+G",pprof,profiling_benchmarking,medium,"The issue involves the Go trace tool's goroutine analysis view and concerns how it attributes and displays timing data, which is directly related to performance measurement and profiling tools used to assess resource consumption.",profiling_benchmarking,
+golang/go,76461,https://github.com/golang/go/issues/76461,crypto/x509: excessive resource consumption in printing error string for host certificate validation (CVE-2025-61729) [1.25 backport],"@nicholashusin requested issue #76445 to be considered for backport to the next 1.25 minor release.
+
+> @gopherbot please open backport issues for this security fix
+",resource consumption,memory_consumption,medium,"The issue title explicitly mentions 'excessive resource consumption in printing error string' which suggests memory or computational overhead during error handling in certificate validation, likely related to string operations on potentially large error messages.",general_resource_waste,
+golang/go,76460,https://github.com/golang/go/issues/76460,crypto/x509: excessive resource consumption in printing error string for host certificate validation (CVE-2025-61729) [1.24 backport],"@nicholashusin requested issue #76445 to be considered for backport to the next 1.24 minor release.
+
+> @gopherbot please open backport issues for this security fix
+",resource consumption,memory_consumption,medium,"The issue title explicitly mentions 'excessive resource consumption' in the context of printing error strings for certificate validation, which typically involves string allocation and memory overhead during error handling.",general_resource_waste,
+golang/go,76410,https://github.com/golang/go/issues/76410,"more goroutine for net.poll write, more slower performance for single goroutine?","### Go version
+
+go1.24.6
+
+### Output of `go env` in your module/workspace:
+
+```shell
+AR='ar'
+CC='gcc'
+CGO_CFLAGS='-O2 -g'
+CGO_CPPFLAGS=''
+CGO_CXXFLAGS='-O2 -g'
+CGO_ENABLED='1'
+CGO_FFLAGS='-O2 -g'
+CGO_LDFLAGS='-O2 -g'
+CXX='g++'
+GCCGO='gccgo'
+GO111MODULE=''
+GOAMD64='v1'
+GOARCH='amd64'
+GOAUTH='netrc'
+GOBIN=''
+GOCACHE='/root/.cache/go-build'
+GOCACHEPROG=''
+GODEBUG=''
+GOENV='/root/.config/go/env'
+GOEXE=''
+GOEXPERIMENT=''
+GOFIPS140='off'
+GOFLAGS=''
+GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections ",slower,responsiveness_degradation,medium,"The issue title explicitly mentions 'slower performance' when using multiple goroutines for net.poll write operations in a single goroutine context, describing a degradation in responsiveness and user experience rather than a specific resource metric.",responsiveness_degradation,
+golang/go,75772,https://github.com/golang/go/issues/75772,net/http: client connection API,"This issue is part of a project to move x/net/http2 into std: \#67810
+
+This is a proposal to add the ability to create client connections to net/http.
+
+The http.Transport type is (as stated in the package documentation) ""a low-level primitive for making HTTP and HTTPS requests"". A Transport contains a pool of client connections, potentially including connections to many different servers. A Transport's connections can be HTTP/1, HTTP/2, or a mix of both. Transports do not expose individual conne",connection pool,general_resource_waste,medium,"This issue proposes a new API for managing individual client connections and custom connection pools, which relates to resource efficiency by allowing users to optimize connection management strategies beyond the default Transport pool behavior.",general_resource_waste,
+grpc/grpc-java,10688,https://github.com/grpc/grpc-java/issues/10688,Support for slow start in grpc xds,"### Is your feature request related to a problem?
+Envoy supports slow start which helps us scaling our applications gracefully for round robin load balancing.
+
+Since java itself is slow to start and so http2 connections takes time to warm up it would be a good addition.
+
+With envoy we have seen significant improvements using this setting at start.
+
+### Describe the solution you'd like
+
+https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/slow_start",slow,responsiveness_degradation,medium,"The issue requests support for slow start in gRPC XDS to help applications scale gracefully and warm up HTTP/2 connections, which is about improving startup responsiveness and avoiding performance degradation during the initial phase of service operation.",responsiveness_degradation,
+grpc/grpc-java,8952,https://github.com/grpc/grpc-java/issues/8952,Priority policy should delay picker updates while updating children,"To allow localities moving priorities within xDS atomically, when processing a config update, the priority policy should inhibit upward picker updates of its own until it has provided the configs to all of its children. Children update their picker synchronously when receiving the config update, so after passing down the new configuration to all children the priority policy will have updated pickers for each and should at that point propagate its own picker update upward. This was decided in the",delay,computational_overhead,medium,"The issue addresses unnecessary computational overhead by optimizing the timing of picker updates in the priority policy to avoid redundant upward propagation while children are being configured, thereby reducing unnecessary processing cycles.",computational_overhead,
+grpc/grpc-java,5433,https://github.com/grpc/grpc-java/issues/5433,Allow configuring onReady threshold,"Please answer these questions before submitting your issue.
+
+### What version of gRPC are you using?
+v1.17.1, though this hasn't changed in later versions
+
+### What did you expect to see?
+Right now `isReady` applies backpressure once 32 KiB of data is buffered:
+https://github.com/grpc/grpc-java/blob/81da3eb95be37fa0647ce8da2e19de96ab84c600/core/src/main/java/io/grpc/internal/AbstractStream.java#L108-L109
+
+However, our use cases involve larger payloads (1-2 MiB/message), which means that",memory usage|benchmarks,computational_overhead,medium,"The issue discusses backpressure buffering thresholds that affect memory usage and throughput; the user wants to configure the threshold to reduce unnecessary backpressure overhead and maximize throughput, which relates to optimizing computational resource use and hot paths in the stream handling logic.",computational_overhead,
+grpc/grpc-java,5056,https://github.com/grpc/grpc-java/issues/5056,Separate usage of io.grpc.internal.TimeProvider for time stamp and backoff,"Now TimeProvider is used for both time stamp and backoff. Time stamp should reflect system clock changes (?) whereas backoff duration should be absolute amount of time of delay.
+
+Related to #4883.
+
+
+",delay,computational_overhead,medium,"The issue describes a bug in the TimeProvider implementation where backoff delays are incorrectly affected by system clock changes, which could cause unnecessary computational overhead and inefficient retry/backoff behavior in gRPC operations.",not_relevant,
+netty/netty,14632,https://github.com/netty/netty/issues/14632,Netty Rejected Execution due to DefaultEventExecutorGroup Thread Termination Caused by Unsafe Memory Access,"### Issue description
+Recently we observed some of our Prod gray nodes got abnormal 502 errors after running several hours, and we found most errors were from task rejected as one thread in the event group was terminated. The errors continue to happen unless we reboot the application instance.
+`java.util.concurrent.RejectedExecutionException: event executor terminated
+at io.netty.util.concurrent.SingleThreadEventExecutor.reject(SingleThreadEventExecutor.java:934)
+at io.netty.util.concurren",profile,profiling_benchmarking,medium,"The issue includes a profile screenshot showing thread termination and task rejection patterns, which relates to performance measurement and diagnosis of resource consumption problems in the event executor.",not_relevant,
+netty/netty,13625,https://github.com/netty/netty/issues/13625,"In some cases when release a pool directBuffer, it locks on a different head subpage","I accidentally found this issue when doing another PR [13626](https://github.com/netty/netty/pull/13626).
+### Expected behavior
+When releasing a pool directBuffer, it should lock on the head subpage as same as the one when it allocated.
+### Actual behavior
+In some cases, it locks on a different head subpage when releasing.
+### Minimal yet complete reproducer code (or URL to code)
+Run the following test code within `io.netty.buffer`'s test package, the test will fail, because when releasing",hang,computational_overhead,medium,"This issue describes a lock contention problem where releasing a pooled buffer locks on the wrong subpage head, which is a synchronization inefficiency that causes unnecessary computational overhead in the memory pool management.",computational_overhead,
+netty/netty,9113,https://github.com/netty/netty/issues/9113,KQueueEventLoop might unregister active channels due to domain socket file descriptor reuse,"### Expected behavior
+The current `KQueueEventLoop` implementation does not unregister active channels when domain socket file descriptor are reused.
+
+### Actual behavior
+The current `KQueueEventLoop` implementation does not process concurrent domain socket channel registration/unregistration in the order they actual happen since unregistration are delated by an event loop task scheduling. When a domain socket is closed, it's file descriptor might be reused quickly and therefore trigger a ne",delayed,computational_overhead,medium,"The issue describes unnecessary computational overhead caused by delayed unregistration of channels leading to redundant processing, wasted event loop cycles on inactive channels, and the need to process registration/unregistration out-of-order, which increases resource consumption.",computational_overhead,
+eclipse-vertx/vert.x,4084,https://github.com/eclipse-vertx/vert.x/issues/4084,setTimer should not throw when delay < 1,"### Version
+
+4.1.2
+
+### Context
+
+When `setTimer` is called with delay <1, it will throw `IllegalArgumentException`.
+
+This behavior is unacceptable as it can easily take down the whole service. 
+
+Instead, it simply needs to do `max(delay, 1)`.
+
+Note that `node.js` doesn't throw in this case. There is no sane argument why it should throw. `setTimer(0)` simply means execute as soon as possible.",delay,general_resource_waste,medium,"The issue describes an inefficient behavior where setTimer throws an exception for delay < 1 instead of gracefully handling it, which can cause service crashes and wasted resources; while not strictly about energy or measurable performance metrics, it addresses resource efficiency through better error handling and resource management.",not_relevant,
+eclipse-vertx/vert.x,3291,https://github.com/eclipse-vertx/vert.x/issues/3291,WebSocket should delay all handlers when paused,"Currently the `WebSocket` implementation will deliver frame and pong to the respective handlers when it is in paused state. The implementation will only queue the frame containing application buffers when in paused state. We should instead manage a queue of frames instead of application buffers and the queue handler should dispatch those messages to the respective handlers, applying the queue processing state to all handlers.",delay,computational_overhead,medium,"The issue describes inefficient buffer handling in WebSocket that causes unnecessary computational overhead by delivering handlers during paused state rather than queueing frames, which wastes processing cycles.",computational_overhead,
+eclipse-vertx/vert.x,2517,https://github.com/eclipse-vertx/vert.x/issues/2517,Disable HttpClient TCP idle timeout when connection is in the pool,"I noticed that in a corner case, we have a lot of test failure where the connection is not used very often. For example, I make a timeout to be of 10 seconds and I make a call every 10 seconds exactly. Every once in while, my request fails with VertxException (Connection is closed) since the checkout connection is closed right after the connection is polled from the connection pool. I only noticed this in 3.5.2 but not in 3.4.2",connection pool,computational_overhead,medium,"The issue describes inefficient connection pool management where TCP idle timeouts cause unnecessary connection closures and recreations, leading to computational overhead and wasted resources in maintaining and re-establishing connections.",computational_overhead,
+eclipse-vertx/vert.x,2512,https://github.com/eclipse-vertx/vert.x/issues/2512,Initial Connection Pool on HttpClient,"Currently, Vertx HttpClientOptions  only has a max limit on a HttpClient pool (both HTTP/1 and HTTP/2). Connections are opened only under a certain load. Is it possible to start the HttpClient with a initial number of connections?
+The motivation for this comes from running applications in a Kubernetes environment where the HttpClient is trying to hit a service cluster. In my case only one of the pods is getting connected to while the rest sit idle.
+",Connection Pool,general_resource_waste,medium,"The issue requests initial connection pooling to improve resource utilization in Kubernetes environments by distributing connections across multiple pods rather than concentrating them on one pod, which represents general resource inefficiency rather than a specific energy/performance metric.",general_resource_waste,
+eclipse-vertx/vert.x,1899,https://github.com/eclipse-vertx/vert.x/issues/1899,Timers should be cancellable until they are fired,"motivation: timers are scheduled by the event loop and executed on its context, during the time between a timer callback is scheduled and its actual execution, the timer cannot be cancelled although it could still be. Such situation can happen easily with worker contexts where timer tasks can be delayed due to blocking.
+
+change: uses an atomic boolean `cancelled` to allow a timer to be cancelled when it has been scheduled for execution on the context. The atomic boolean guarantees the visibili",delayed,computational_overhead,medium,"The issue addresses unnecessary computational overhead by allowing timers to be cancelled before execution, preventing wasted CPU cycles on delayed timer callbacks that are no longer needed in worker contexts.",computational_overhead,
+eclipse-vertx/vert.x,1842,https://github.com/eclipse-vertx/vert.x/issues/1842,Vertx HttpClient - Wait queue does not empty after timeouts,"Hello,
+If you create a `HttpClient` with the `maxWaitQueueSize` set to a positive number,
+and then
+if the wait queue fills up, (`poolSize` for the `HttpClient` is also a fixed number)
+and then
+if, subsequently, one or more of the `HttpClientRequest`s being executed in the pool time-out, owing to no response from the server after their set `timeout` value, I see a strange behavior that all subsequent requests will receive a ""Connection pool reached max wait queue size""
+
+Here is a small sta",Connection pool,computational_overhead,medium,"The issue describes a connection pool management problem where the wait queue fails to empty after timeouts, causing subsequent requests to be rejected due to queue exhaustion, which represents unnecessary overhead and resource management inefficiency.",computational_overhead,
+etcd-io/etcd,19577,https://github.com/etcd-io/etcd/issues/19577,mvcc: negative watcher count gauges,"### Bug report criteria
+
+- [x] This bug report is not security related, security issues should be disclosed privately via [etcd maintainers](mailto:etcd-maintainers@googlegroups.com).
+- [x] This is not a support request or question, support requests or questions should be raised in the etcd [discussion forums](https://github.com/etcd-io/etcd/discussions).
+- [x] You have read the etcd [bug reporting guidelines](https://github.com/etcd-io/etcd/blob/main/Documentation/contributor-guide/reporting_bu",slow|delay,general_resource_waste,medium,"This issue describes a resource tracking bug where watcher count gauges become negative due to unpaired increment/decrement operations, indicating inefficient resource management and potential resource leaks rather than direct energy/performance degradation.",not_relevant,
+etcd-io/etcd,18509,https://github.com/etcd-io/etcd/issues/18509,compact does not effect when snapshoting one big DB.,"### Bug report criteria
+
+- [X] This bug report is not security related, security issues should be disclosed privately via [etcd maintainers](mailto:etcd-maintainers@googlegroups.com).
+- [X] This is not a support request or question, support requests or questions should be raised in the etcd [discussion forums](https://github.com/etcd-io/etcd/discussions).
+- [X] You have read the etcd [bug reporting guidelines](https://github.com/etcd-io/etcd/blob/main/Documentation/contributor-guide/reporting_bu",delayed,general_resource_waste,medium,"The issue reports that database compaction does not effectively reduce disk usage (db_in_use metrics show no decrease after compaction), resulting in wasted storage resources that persist across snapshots of a large database.",general_resource_waste,
+etcd-io/etcd,14369,https://github.com/etcd-io/etcd/issues/14369,[Help] Graceful delete of lots of objects,"I would like to store a lot of objects into etcd and want to implement graceful deletion( or delayed deletion) for every object.
+
+There are two solutions:
+-  Solution A: etcd lease. When delete one object, attach a lease to it
+-  Solution B: not use etcd lease, implement it on higher application logic, for example add one field `deletionTimestamp` into value and periodically list and finally delete objects
+
+I don't know if there is performance issue if lots of leases are created in etcd. C",performance issue|delayed,computational_overhead,medium,"The issue asks about potential performance problems with creating many etcd leases, which relates to computational overhead and resource consumption when managing large numbers of objects with lease-based deletion mechanisms.",computational_overhead,
+etcd-io/etcd,13766,https://github.com/etcd-io/etcd/issues/13766,Inconsistent revision and data occurs,"I'm running a 3-member etcd cluster in a testing environment,
+and a k8s cluster with each kube-apiserver connecting to one etcd server via localhost.
+
+etcd cluster: created and running with v3.5.1
+k8s cluster: v1.22
+
+I found a data inconsistent several days ago:
+Some keys exists on node `x` and `y` but not on node `z`, and some on `z` but not on the other two, e.g. different pods list would be returned from different servers.
+Some keys have different values between `z` and the others, an",slow|out of memory,not_relevant,medium,"While the issue mentions potential out-of-memory and disk space problems as context, the core problem is data inconsistency and replication issues in etcd, which is a correctness/reliability problem rather than a resource efficiency or performance degradation issue; the memory/disk mentions are incidental rather than the primary focus.",not_relevant,
+micronaut-projects/micronaut-core,5026,https://github.com/micronaut-projects/micronaut-core/issues/5026,"mn:run fails to pass proper application and JVM arguments, tokenizes using comma.","### Steps to Reproduce
+
+1. Clone the prepared sample project:  `git@github.com:sdedic/micronaut-maven-exec-bug.git`
+3. checkout the bug branch: `git checkout exec-params` 
+4. ensure Java 11 JDK is in PATH first, and pointed to by JAVA_HOME env var
+3. do `mvn mn:run` from the commandline. 
+4. do `mvn -Pdebug mn:run`. 
+
+Note: although there are specific properties to construct the JDWP agent parameters supported by Micronaut maven plugin, there are other agents, that behave the similar way",profiler,profiling_benchmarking,medium,"The issue mentions profilers and debugging agents (JDWP) as examples of tools that use comma-separated JVM arguments, and the core problem involves proper handling of profiler and agent parameters in the Maven plugin's argument tokenization.",not_relevant,
+pytorch/pytorch,179947,https://github.com/pytorch/pytorch/issues/179947,DISABLED test_cudagraph_memory_cleanup_benchmarker (__main__.TestCustomOpAutoTune),"Platforms: rocm
+
+This test was disabled because it hangs in ROCm CI.
+
+cc @jeffdaily @sunway513 @pruthvistony @ROCmSupport @jataylo @hongxiayang @naromero77amd @pragupta @jerrymannil @xinyazhang @mruberry @mcarilli @ezyang @eellison @penguinwu @BoyuanFeng @chauhang @bdhirsh @bobrenjc93 @aorenste",hangs,responsiveness_degradation,medium,"The issue describes a test that hangs (freezes/becomes unresponsive) in ROCm CI, which indicates a responsiveness degradation problem where the system becomes unresponsive rather than a specific memory, CPU, or I/O issue.",responsiveness_degradation,
+pytorch/pytorch,179338,https://github.com/pytorch/pytorch/issues/179338,`grid_sample` backward silently non-deterministic under `use_deterministic_algorithms(True)`,"### 🐛 Describe the bug
+
+## Bug
+
+`F.grid_sample` backward on CUDA runs **without raising RuntimeError** when `torch.use_deterministic_algorithms(True)` is set, despite being [documented](https://pytorch.org/docs/stable/generated/torch.use_deterministic_algorithms.html) as an operation that should throw. The backward then produces non-deterministic gradients (~2e-4 max abs diff) between identical runs.
+
+## Expected behavior
+
+Per the docs, `torch.nn.functional.grid_sample()` when attempting to diff",benchmark,profiling_benchmarking,medium,"The issue describes non-deterministic behavior in gradient computation that should be caught by deterministic algorithm verification and benchmarking tools, making it fundamentally about algorithmic correctness and reproducibility assessment rather than resource consumption.",profiling_benchmarking,
+pytorch/pytorch,176076,https://github.com/pytorch/pytorch/issues/176076,A portion of shared parameter is not being update when sharding is uneven over FSDP2,"### 🐛 Describe the bug
+
+
+## Bug: FSDP2 does not update parameters on last rank when using tied weights and uneven sharding
+
+### Summary
+
+There is a subtle bug in FSDP2 that occurs under the following conditions:
+
+* FSDP2 is used
+* Parameters are shared across modules (e.g., tied embeddings)
+* Parameter sizes are uneven across ranks (e.g., world size does not divide vocab size)
+
+When all three conditions are met, the parameters on the **last rank are never updated** during training.
+
+This can be ",profile,profiling_benchmarking,medium,"This issue describes a bug in FSDP2 parameter updates under specific conditions (tied weights and uneven sharding), which is a correctness/functionality issue rather than a resource efficiency or performance degradation issue, but it involves distributed training profiling and benchmarking context; however, the core issue is a parameter update bug not directly about energy or performance measurement.",not_relevant,
+pytorch/pytorch,175143,https://github.com/pytorch/pytorch/issues/175143,UNSTABLE inductor-periodic / rocm-periodic-dynamo-benchmarks-test / test (dynamo_eager_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @jeffdaily @sunway513 @jithunnair-amd @pruthvistony @ROCmSupport @jataylo @hongxiayang @naromero77amd @pragupta @jerrymannil @xinyazhang @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references 'rocm-periodic-dynamo-benchmarks-test' and 'dynamo_eager_torchbench', indicating it concerns benchmark testing infrastructure and performance measurement rather than a specific resource consumption problem.",profiling_benchmarking,
+pytorch/pytorch,175142,https://github.com/pytorch/pytorch/issues/175142,UNSTABLE inductor-periodic / rocm-periodic-dynamo-benchmarks-test / test (dynamic_inductor_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @jeffdaily @sunway513 @jithunnair-amd @pruthvistony @ROCmSupport @jataylo @hongxiayang @naromero77amd @pragupta @jerrymannil @xinyazhang @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title explicitly references 'benchmarks' and appears to be about an unstable or failing benchmark test in PyTorch's ROCm periodic dynamo benchmarks, which relates to performance measurement and assessment.",profiling_benchmarking,
+pytorch/pytorch,175140,https://github.com/pytorch/pytorch/issues/175140,UNSTABLE inductor-periodic / rocm-periodic-dynamo-benchmarks-test / test (aot_inductor_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @jeffdaily @sunway513 @jithunnair-amd @pruthvistony @ROCmSupport @jataylo @hongxiayang @naromero77amd @pragupta @jerrymannil @xinyazhang @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"This issue references a failing test in PyTorch's benchmarking suite (rocm-periodic-dynamo-benchmarks-test) related to AOT Inductor benchmarks, indicating it involves performance measurement and assessment infrastructure rather than a specific resource efficiency problem.",profiling_benchmarking,
+pytorch/pytorch,175139,https://github.com/pytorch/pytorch/issues/175139,UNSTABLE inductor-periodic / rocm-periodic-dynamo-benchmarks-test / test (aot_eager_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @jeffdaily @sunway513 @jithunnair-amd @pruthvistony @ROCmSupport @jataylo @hongxiayang @naromero77amd @pragupta @jerrymannil @xinyazhang @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue references unstable benchmark tests (rocm-periodic-dynamo-benchmarks-test, aot_eager_torchbench) which are part of performance measurement and benchmarking infrastructure, though the minimal body text limits certainty about the specific sustainability aspect being addressed.",profiling_benchmarking,
+pytorch/pytorch,175138,https://github.com/pytorch/pytorch/issues/175138,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test-cuda13 / test (dynamo_eager_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"This issue references an unstable benchmark test for PyTorch's inductor/dynamo on CUDA, indicating a focus on benchmarking infrastructure and performance measurement rather than a specific resource consumption problem.",profiling_benchmarking,
+pytorch/pytorch,175137,https://github.com/pytorch/pytorch/issues/175137,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test-cuda13 / test (dynamic_inductor_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references benchmark tests (inductor-periodic, periodic-dynamo-benchmarks-test-cuda13, torchbench) and describes test instability, indicating it involves performance measurement and benchmarking infrastructure.",profiling_benchmarking,
+pytorch/pytorch,175136,https://github.com/pytorch/pytorch/issues/175136,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test-cuda13 / test (dynamic_aot_eager_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references benchmark tests (periodic-dynamo-benchmarks-test-cuda13, dynamic_aot_eager_torchbench) and appears to be about test instability, which relates to performance measurement and benchmarking infrastructure.",profiling_benchmarking,
+pytorch/pytorch,175135,https://github.com/pytorch/pytorch/issues/175135,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test-cuda13 / test (aot_inductor_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references benchmarks and test infrastructure (inductor-periodic, periodic-dynamo-benchmarks-test-cuda13, aot_inductor_torchbench), indicating it relates to performance measurement and benchmarking infrastructure rather than a direct resource consumption problem.",profiling_benchmarking,
+pytorch/pytorch,175134,https://github.com/pytorch/pytorch/issues/175134,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test-cuda13 / test (aot_eager_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references inductor-periodic and periodic-dynamo-benchmarks-test-cuda13, indicating it concerns benchmark test stability and measurement infrastructure rather than a specific resource consumption problem.",profiling_benchmarking,
+pytorch/pytorch,175133,https://github.com/pytorch/pytorch/issues/175133,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test / test (dynamo_eager_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references 'benchmarks-test' and appears to be about unstable benchmark test results in PyTorch's dynamo eager torchbench suite, which relates to performance measurement and assessment.",profiling_benchmarking,
+pytorch/pytorch,175132,https://github.com/pytorch/pytorch/issues/175132,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test / test (dynamic_inductor_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title explicitly mentions 'benchmarks-test' and references a dynamic inductor torchbench test, indicating it concerns benchmark stability and performance measurement infrastructure rather than a direct resource consumption problem.",profiling_benchmarking,
+pytorch/pytorch,175131,https://github.com/pytorch/pytorch/issues/175131,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test / test (dynamic_aot_eager_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references 'benchmarks-test' and appears to be about instability in periodic benchmark testing infrastructure, which relates to performance measurement and assessment.",profiling_benchmarking,
+pytorch/pytorch,175130,https://github.com/pytorch/pytorch/issues/175130,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test / test (aot_inductor_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references 'benchmarks-test' and appears to be about test instability in PyTorch's benchmark suite (aot_inductor_torchbench), which relates to performance measurement and assessment tools.",profiling_benchmarking,
+pytorch/pytorch,175129,https://github.com/pytorch/pytorch/issues/175129,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-test / test (aot_eager_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue references benchmark tests (periodic-dynamo-benchmarks-test, aot_eager_torchbench) and appears to be about test instability, which relates to performance measurement and benchmarking infrastructure.",profiling_benchmarking,
+pytorch/pytorch,175128,https://github.com/pytorch/pytorch/issues/175128,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-cpu-test / test (dynamic_cpu_inductor_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title explicitly references CPU benchmarks and test stability for dynamic inductor torch benchmarks, indicating it concerns performance measurement and assessment tools rather than a direct resource consumption problem.",profiling_benchmarking,
+pytorch/pytorch,175127,https://github.com/pytorch/pytorch/issues/175127,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-cpu-test / test (dynamic_cpu_aot_inductor_freezing_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references 'benchmarks-cpu-test' and appears to be about an unstable or flaky benchmark test in PyTorch's continuous integration, which relates to performance measurement and assessment tools.",profiling_benchmarking,
+pytorch/pytorch,175125,https://github.com/pytorch/pytorch/issues/175125,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-cpu-test / test (cpu_inductor_freezing_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"This issue references benchmark test failures (periodic-dynamo-benchmarks-cpu-test, torchbench) and involves performance measurement/testing infrastructure, which falls under profiling and benchmarking activities used to assess resource consumption.",profiling_benchmarking,
+pytorch/pytorch,175124,https://github.com/pytorch/pytorch/issues/175124,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-cpu-test / test (cpu_inductor_freezing_avx2_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"This issue is about a CPU-related benchmark test (cpu_inductor_freezing_avx2_torchbench) that is unstable, indicating a performance measurement/benchmarking concern rather than a direct resource consumption problem.",profiling_benchmarking,
+pytorch/pytorch,175123,https://github.com/pytorch/pytorch/issues/175123,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-cpu-test / test (cpu_inductor_amp_freezing_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references 'periodic-dynamo-benchmarks-cpu-test' and mentions a benchmark test, indicating it concerns benchmarking and performance measurement infrastructure, though the minimal body text limits certainty about the specific sustainability aspect being measured.",profiling_benchmarking,
+pytorch/pytorch,175122,https://github.com/pytorch/pytorch/issues/175122,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-cpu-test / test (cpu_aot_inductor_freezing_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references unstable benchmark tests (periodic-dynamo-benchmarks-cpu-test, torchbench) which involve performance measurement and assessment tools, indicating this is about benchmarking infrastructure rather than a direct resource consumption problem.",profiling_benchmarking,
+pytorch/pytorch,175121,https://github.com/pytorch/pytorch/issues/175121,UNSTABLE inductor-periodic / periodic-dynamo-benchmarks-cpu-test / test (cpu_aot_inductor_amp_freezing_torchbench),"https://github.com/pytorch/pytorch/issues/174919
+
+cc @seemethere @malfet @pytorch/pytorch-dev-infra",benchmarks,profiling_benchmarking,medium,"The issue title references benchmark tests (periodic-dynamo-benchmarks-cpu-test, torchbench) and appears to be reporting instability in CPU benchmarking infrastructure, which relates to performance measurement and assessment.",profiling_benchmarking,
+pytorch/pytorch,174418,https://github.com/pytorch/pytorch/issues/174418,[release 2.11] [triton] test/inductor/test_auto_chunker.py::AutoChunkerTest::test_fused_linear_cel,"Triton update to latest trunk:
+
+04.02.2026 run : https://github.com/pytorch/pytorch/pull/173698
+
+[trunk / linux-jammy-cuda13.0-py3.10-gcc11 / test (default, 5, 5, linux.g6.4xlarge.experimental.nvidia.gpu)](https://hud.pytorch.org/pr/pytorch/pytorch/173698#62566960119) ([gh](https://github.com/pytorch/pytorch/actions/runs/21694585053/job/62566960119))
+test/inductor/test_auto_chunker.py::AutoChunkerTest::test_fused_linear_cel
+
+
+```
+=================================== FAILURES =====================",out of memory,memory_consumption,medium,"The issue title contains 'out of memory' keyword and references a test failure in auto_chunker (which optimizes memory usage), suggesting a memory exhaustion problem, though the provided traceback is incomplete and doesn't show the actual OOM error.",memory_consumption,
+pytorch/pytorch,171621,https://github.com/pytorch/pytorch/issues/171621,Intel ultra core processor arc performance issues,"### 🚀 The feature, motivation and pitch
+
+Intel ultra core processor is great and low budget gpu. But performance not good I have 16gb 130v gpu with 16gb vram but performance very bad. Image genartion very slow. Please improve the Vulcan support. 
+
+### Alternatives
+
+_No response_
+
+### Additional context
+
+_No response_
+
+cc @gujinghui @EikanWang @fengyuan14 @guangyey",slow,responsiveness_degradation,medium,"The issue describes slow image generation performance on Intel Arc GPU hardware, which is a responsiveness/latency problem affecting user experience rather than a specific resource consumption mechanism.",responsiveness_degradation,
+pytorch/pytorch,169571,https://github.com/pytorch/pytorch/issues/169571,[PyTorch 2.10][API-Unstable] Intel GPU Enhancement and Acceleration,"### New Feature for Release
+
+Intel GPU Enhancement and Acceleration
+
+### Point(s) of contact
+
+- [riverliuintel](https://github.com/riverliuintel)
+- [EikanWang](https://github.com/EikanWang)
+
+### Release Mode (pytorch/pytorch features only)
+
+In-tree
+
+### Out-Of-Tree Repo
+
+_No response_
+
+### Description and value to the user
+
+This latest release introduces feature enhancement and performance optimizations for Intel GPU architectures through the following key enhancements:
+- Expand the Intel GPUs s",benchmark,profiling_benchmarking,low,"This issue is a feature announcement for Intel GPU enhancements and optimizations, mentioning performance improvements but lacking concrete benchmarking data, profiling results, or measurement methodologies that would directly assess resource consumption.",profiling_benchmarking,
+pytorch/pytorch,169106,https://github.com/pytorch/pytorch/issues/169106,Why is fusion restricted here in dynamic mode?,"https://github.com/pytorch/pytorch/blob/3ab08946d5052eaeda11d683d6a58e801a032755/torch/_inductor/ir.py#L3555
+
+I wrote a small demo myself and the numerical accuracy is perfect 
+```python
+import torch
+from torch import nn
+from typing import List
+
+#concat in dynamic dim
+class MyCatMul(nn.Module):
+    def __init__(self, n: int):
+        super().__init__()
+        self.n = n
+        self.W = nn.Parameter(torch.randn(64, 64))
+
+    def forward(self, xs: List[torch.Tensor]):
+        assert len(xs) == s",freezing,computational_overhead,medium,"The issue questions why tensor fusion optimization is artificially restricted in dynamic mode, which relates to unnecessary computational overhead and missed optimization opportunities that could improve resource efficiency.",computational_overhead,
+pytorch/pytorch,168020,https://github.com/pytorch/pytorch/issues/168020,[ROCm]  linux-binary-manywheel / manywheel-py3_10-rocm7_1-build / build is failing since 2025-11-14,"### 🐛 Describe the bug
+
+Failure: https://github.com/pytorch/pytorch/actions/runs/19421948159/job/55560841384
+
+Error:
+```
+2025-11-14T11:23:25.3737634Z [7909/8004] Linking CXX executable bin/static_runtime_bench␛[K
+2025-11-14T11:23:25.3738377Z [7910/8004] Linking CXX shared library lib/libtorch_python.so␛[K
+2025-11-14T11:23:26.1658046Z [7910/8004] Linking CXX executable bin/static_runtime_test␛[K
+2025-11-14T11:23:26.1659230Z [7911/8004] Linking CXX executable bin/static_runtime_bench␛[K
+2025-11-14",benchmarks,profiling_benchmarking,medium,"The issue involves a build failure for 'static_runtime_bench', a benchmarking executable, which relates to performance measurement infrastructure rather than an actual energy or resource efficiency problem.",not_relevant,
+scikit-learn/scikit-learn,28837,https://github.com/scikit-learn/scikit-learn/issues/28837,Meson does not  fully build the project in one go and need to be run twice ?,"To reproduce (I use Meson commands directly below to show that is is not related to meson-python):
+```bash
+meson setup build/test
+# Start from a built project
+ninja -C build/test
+
+# ninja is timestamp-based to touching this pxd will cause things to rebuild
+touch sklearn/utils/_typedefs.pxd
+# 124 targets need to be rebuilt, this is expected
+ninja -C build/test
+
+# I expected ""no work to do here""
+# Actually 36 targets need to be rebuilt, which is NOT expected
+ninja -C build/test
+```
+",benchmark,profiling_benchmarking,medium,"The issue involves build system behavior and rebuild detection mechanisms, which relates to performance measurement and build efficiency assessment rather than direct energy/resource consumption.",profiling_benchmarking,
+dask/dask,10633,https://github.com/dask/dask/issues/10633,Toggle to switch DataFrame API to use dask-expr (but not as default),"There's been a lot of momentum around [`dask-expr`](https://github.com/dask-contrib/dask-expr) recently and we posted already a couple of blog posts ([introduction](https://blog.dask.org/2023/08/25/dask-expr-introduction) and [tpch benchmarks](https://blog.coiled.io/blog/dask-expr-tpch-dask.html)) that show how this new approach can be transformative to the performance and usability of the dataframe.
+
+The project is not quite feature complete but the core API is implemented and functioning wel",benchmarks,profiling_benchmarking,medium,"The issue references dask-expr benchmarks (TPC-H benchmarks mentioned in linked blog post) and discusses performance improvements, making it about evaluating and measuring resource consumption rather than directly addressing a specific resource efficiency problem.",profiling_benchmarking,
+dask/dask,9693,https://github.com/dask/dask/issues/9693,embarrassingly parallel dask cannot handle large amount of task?,"Another problem is I cannot process list > 1000. So I have to chunk down the size to 999, when the list size > 1000. there is no reaction in the dashboard.
+
+```
+all_meter_lst = load('all_meter_lst.pkl')
+for cks in chunks(all_meter_lst, 999):
+    lazy_results = []
+    for meter_url in cks:
+        lazy_result = dask.delayed(do_prediction)(meter_url)
+        lazy_results.append(lazy_result)
+    dask.compute(*lazy_results)
+```
+",delayed,responsiveness_degradation,medium,"The issue describes a system becoming unresponsive ('no reaction in the dashboard') when processing large task lists (>1000 items), indicating performance degradation and freezing behavior typical of responsiveness issues.",responsiveness_degradation,
+dask/dask,9437,https://github.com/dask/dask/issues/9437,How's the overhead compare with ray?,"Ray's overhead can be 400ms even on a very simple program, How does Dask performance? Does it's own overhead too much?",overhead too,profiling_benchmarking,medium,"The issue is a comparative performance inquiry asking about overhead measurements between Ray and Dask, which relates to performance assessment and benchmarking rather than reporting a specific resource consumption problem.",not_relevant,
+dask/dask,9276,https://github.com/dask/dask/issues/9276,repartition documentation doesn't specify whether the size will be reflected on output,"
+Noticed a difference between memory usage and storage size and I think this would be a good thing to note within the documentation that partition sizes won't necessarily be reflected when storing on disk. Moving the issue here from https://github.com/geopandas/dask-geopandas/issues/210#issue-1306025315",memory usage,not_relevant,medium,"The issue is about documentation clarity regarding how repartition affects memory vs. storage size on disk, rather than addressing an actual memory consumption problem, leak, or performance inefficiency that needs to be fixed.",not_relevant,
+dask/dask,8327,https://github.com/dask/dask/issues/8327,empty partition in from_delayed,"<!-- Please do a quick search of existing issues to make sure that this has not been asked before. -->
+
+When I use `from_delayed([a list of partition (pandas DF)])`, if there is one partition/df is empty, it will throw an error.
+<img width=""446"" alt=""Screen Shot 2021-11-01 at 6 37 29 PM"" src=""https://user-images.githubusercontent.com/77021940/139772716-ee0d4288-1eb3-42ab-bf7d-861d9a181db4.png"">
+My current work around is to manually keep those that is not empty but it could be extremely slow ",slow,general_resource_waste,medium,"The issue describes a workaround that is 'extremely slow' due to manual filtering of empty partitions, indicating inefficient resource use and computational overhead from handling empty partitions, but lacks specificity about whether it's CPU, memory, I/O, or a general efficiency problem.",general_resource_waste,
+dask/dask,7203,https://github.com/dask/dask/issues/7203,xarray.Dataset can't respect the new collection protocol,"In #7093 we discussed a change in the collection protocol to allow rebuilding a collection using ``__dask_postpersist__`` after a change in the top-level keys. It revolves around formalizing the concept of collection ""name"", which is the first element of all the top-level keys, as returned by ``__dask_keys__``, which must be identical across all keys.
+
+As it turns out, xarray.Dataset objects don't and can't do it. They are dask collections which wrap around multiple, independent da.Array:
+
+`",benchmarked,profiling_benchmarking,medium,"This issue involves benchmarking and performance measurement aspects of dask collections, specifically discussing the protocol and infrastructure for assessing how xarray.Dataset objects work with dask's collection system and graph manipulation tools.",not_relevant,
+dask/dask,6392,https://github.com/dask/dask/issues/6392,Continue to make profile investigations,"Following #6264 and it recommendations, it would be good to periodically test things on Dask, ideally by finding something from the community, i.e., other people's ideas of how Dask might be used.
+@dask/maintenance , was someone assigned to this job?",profile,profiling_benchmarking,medium,"The issue references #6264 and requests periodic profiling/investigation work on Dask performance, which falls under profiling and benchmarking activities to assess resource consumption and performance characteristics.",profiling_benchmarking,
+dask/dask,5787,https://github.com/dask/dask/issues/5787,Fix CSV encoding with pandas 1.0,"With pandas 1.0.0rc0, the test `dask/dataframe/io/tests/test_csv.py::test_encoding_gh601[utf-16]` is failing
+
+```pytb
+pytest dask/dataframe/io/tests/test_csv.py -k test_encoding_gh601[utf-16] -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.7.6, pytest-5.2.1, py-1.8.0, pluggy-0.13.0 -- /Users/taugspurger/Envs/pandas-dev/bin/pytho",profile,profiling_benchmarking,low,"The issue mentions a failing test related to CSV encoding with pandas 1.0, but the body is incomplete and does not clearly indicate an energy, performance, or resource efficiency concern; the test name and stack trace suggest this is a compatibility/regression test rather than a performance measurement issue.",not_relevant,
+ray-project/ray,61452,https://github.com/ray-project/ray/issues/61452,[Core] ray stop on Windows fails to terminate dashboard and runtime_env agent processes,"### What happened + What you expected to happen
+
+## Summary
+
+`ray stop` on Windows reports success (""Stopped all N Ray processes"") but leaves two Python agent subprocesses running:
+
+- `ray/dashboard/agent.py`
+- `ray/_private/runtime_env/agent/main.py`
+
+These processes hold file handles open, preventing any tooling that tries to clean up the Ray session/temp directory from doing so.
+
+## What happened
+
+After calling `ray stop`, the following two processes remain alive:
+
+```
+CommandLine=""%PREFIX%\p",hanging,responsiveness_degradation,medium,"The issue describes processes that are left hanging/not terminating properly, which causes the system to become unresponsive to cleanup operations and degrades user experience by preventing resource cleanup; while not directly about CPU/memory metrics, the hanging processes waste system resources and block normal operations.",responsiveness_degradation,
+ray-project/ray,53012,https://github.com/ray-project/ray/issues/53012,[core] Reference counter accesses crash during executing during worker draining sequence,"### What happened + What you expected to happen
+
+More minimal & general version of: https://github.com/ray-project/ray/issues/51408
+
+We invalidate local references while still allowing tasks to run to completion.
+
+### Versions / Dependencies
+
+master
+
+### Reproduction script
+
+```python
+import os
+import signal
+from typing import List
+
+import ray
+from ray._private.test_utils import SignalActor
+
+s = SignalActor.remote()
+
+@ray.remote(max_concurrency=2)
+class A:
+    def hang(self, ref: List[ray.Object",hang,responsiveness_degradation,medium,"The issue describes a crash during worker draining that occurs when reference counter accesses fail, causing the worker process to hang and crash rather than complete tasks responsibly, which degrades system responsiveness and resource management during shutdown.",responsiveness_degradation,
+ray-project/ray,52864,https://github.com/ray-project/ray/issues/52864,[Autoscaler][v1] Autoscaler launches extra nodes despite fulfilled resource demand,"### What happened + What you expected to happen
+
+### Summary:
+
+We have set up Ray with a custom external node provider and are running the autoscaler as a separate process. The goal is for the autoscaler to detect resource demands from a Ray Serve deployment and request a specific node type from the external node provider accordingly.
+
+### Configuration:
+- The cluster config defines multiple node types, including ray.worker.4090.standard, ray.worker.4090.highmem, and ray.worker.4090.ultra.
+- A ",delay,computational_overhead,medium,"The issue describes the autoscaler launching unnecessary extra nodes despite sufficient resources being available, which represents inefficient resource allocation and computational overhead in the scheduling/allocation process.",computational_overhead,
+ray-project/ray,52585,https://github.com/ray-project/ray/issues/52585,[Core] Worker nodes dying with 1000 tasks,"### What happened + What you expected to happen
+
+I am unable to run 1000 tasks in 1 job with ray - worker nodes start dying with `Expected termination: received SIGTERM`. My repro program is a simplified version of the [example from the docs](https://docs.ray.io/en/latest/ray-core/patterns/ray-get-submission-order.html) :
+
+```python
+import time
+
+import ray
+
+
+@ray.remote(num_cpus=1, max_retries=0)
+def process(task):
+    print(f'Starting {task}')
+    time.sleep(100)
+
+
+if __name__ == '__main__':
+  ",slower,computational_overhead,medium,"The issue describes worker nodes dying under a 1000-task load, indicating the system cannot handle the computational overhead and resource contention of managing many concurrent tasks, leading to node termination.",computational_overhead,
+huggingface/transformers,44810,https://github.com/huggingface/transformers/issues/44810,"Showcase / question: a board-proven offline language runtime on ESP32-C3, and whether some future language capability may move beyond general model definitions","Hi Transformers folks,                                                                                                                              
+                                                                                                                                                      
+  I wanted to share a small but unusual language-runtime project that may still be relevant to a broader ecosystem question, even though it sits far outside the usual Python/GPU dense-model path.     ",benchmark,profiling_benchmarking,medium,"The issue mentions a language runtime deployment on embedded hardware (ESP32-C3) with explicit reference to 'Host-side benchmark capability', indicating the issue is about benchmarking and performance measurement tools rather than describing an actual sustainability problem.",not_relevant,
+huggingface/transformers,43818,https://github.com/huggingface/transformers/issues/43818,[Video-LLaVA] `Video-LLaVA-7B-hf` video_tower is missing temporal attention AND shares nearly identical weights with image_tower,"### System Info
+
+
+
+### Problem
+
+The HF-converted model `LanguageBind/Video-LLaVA-7B-hf` has two critical problems in its video tower:
+
+1. **Missing `temporal_attn` layers**: The original `LanguageBind/Video-LLaVA-7B` video tower contains per-layer temporal attention for cross-frame reasoning. These are completely absent in the `-hf` version.
+2. **video_tower and image_tower have nearly identical weights**: Only 3 out of ~300 parameter tensors differ between the two towers. This should not be the",Benchmark,profiling_benchmarking,medium,"This issue involves detailed weight comparison and model architecture analysis to assess the differences between two model versions, which is a form of performance measurement and model quality assessment rather than a direct resource consumption problem.",not_relevant,
+huggingface/transformers,42943,https://github.com/huggingface/transformers/issues/42943,Continuous batching: output queue requeue starvation and request-scoped iterator does not terminate on completion,"
+
+### **Description**
+
+There are two related correctness issues in the continuous batching result consumption logic that can lead to unfairness and non-terminating iterators under concurrent workloads.
+
+#### 1. Starvation and incorrect timeout handling in `get_result`
+
+`ContinuousBatchingManager.get_result` currently retrieves a single item from the shared output queue and immediately re-queues it if the `request_id` does not match, returning `None` afterward. Under concurrent requests, this can",benchmarking,profiling_benchmarking,medium,"While the issue primarily describes correctness bugs in continuous batching logic, it relates to performance measurement and result consumption patterns that are inherent to benchmarking and performance testing scenarios where concurrent streaming requests and output queue handling are critical for accurate performance assessment.",not_relevant,
+huggingface/transformers,42540,https://github.com/huggingface/transformers/issues/42540,Remove slow tokenizer break pipeline loading.,"### System Info
+
+latest main branch transformers
+
+### Who can help?
+
+@itazap 
+
+### Information
+
+- [ ] The official example scripts
+- [ ] My own modified scripts
+
+### Tasks
+
+- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)
+- [ ] My own task or dataset (give details below)
+
+### Reproduction
+
+```
+from transformers import pipeline
+
+pipeline(""document-question-answering"", model=""impira/layoutlm-document-qa"")
+```
+
+output:
+```
+Traceback (most recent call last):
+  Fi",slow,responsiveness_degradation,medium,"The issue title references a 'slow tokenizer' that breaks pipeline loading, indicating a performance degradation where the tokenizer causes slowness in the pipeline initialization, affecting user experience responsiveness.",responsiveness_degradation,
+huggingface/transformers,39017,https://github.com/huggingface/transformers/issues/39017,Not able to use flash attention with torch.compile with model like BERT,"### System Info
+
+when using torch.compile with model like BERT, the attention mask gets set to non-null value in the following function in `src/transformers/modeling_attn_mask_utils.py`. Flash attention does not support non-null attention mask ([source](https://github.com/pytorch/pytorch/blob/b09bd414a6ccba158c09f586a278051588d90936/aten/src/ATen/native/transformers/sdp_utils_cpp.h#L261)).
+
+
+```python
+def _prepare_4d_attention_mask_for_sdpa(mask: torch.Tensor, dtype: torch.dtype, tgt_len: Option",profiler,profiling_benchmarking,medium,"This issue describes a compatibility problem between torch.compile and flash attention that prevents performance optimization, which relates to assessing and enabling efficient resource consumption measurement and optimization tools.",profiling_benchmarking,
+huggingface/transformers,37504,https://github.com/huggingface/transformers/issues/37504,4.51.3 is much faster than prevous version - do you see the same?,"### System Info
+
+I tested on a script for t5 and the speed I see is almost 2x faster than before with 4.50?
+
+Is there any significant change? 
+
+Thanks
+
+### Who can help?
+
+_No response_
+
+### Information
+
+- [ ] The official example scripts
+- [ ] My own modified scripts
+
+### Tasks
+
+- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)
+- [ ] My own task or dataset (give details below)
+
+### Reproduction
+
+speed test
+t5 base
+
+### Expected behavior
+
+speed the same",2x faster than,profiling_benchmarking,medium,"The issue reports a performance improvement (2x faster) in version 4.51.3 compared to 4.50 and asks about the underlying cause, which is fundamentally a performance measurement and comparison question that would benefit from profiling or benchmarking analysis.",profiling_benchmarking,
+huggingface/transformers,37360,https://github.com/huggingface/transformers/issues/37360,Gemma 3 series model default loading behavior of dtype,"### System Info
+
+- `transformers` version: 4.51.0
+- Platform: Linux-5.4.17-2136.339.5.el8uek.x86_64-x86_64-with-glibc2.35
+- Python version: 3.10.13
+- Huggingface_hub version: 0.30.1
+- Safetensors version: 0.5.2
+- Accelerate version: 1.6.0
+- Accelerate config:    - compute_environment: LOCAL_MACHINE
+        - distributed_type: MULTI_GPU
+        - mixed_precision: fp16
+        - use_cpu: False
+        - debug: False
+        - num_processes: 1
+        - machine_rank: 0
+        - num_machines: 1
+   ",OOM,not_relevant,medium,"The issue title mentions 'dtype' and the incomplete body does not contain sufficient information about memory, CPU, energy consumption, or any performance/efficiency problem; it appears to be about data type handling configuration rather than resource efficiency.",not_relevant,
+huggingface/transformers,36575,https://github.com/huggingface/transformers/issues/36575,paligemma2-3B-mix in version4.49.0 not use GPU and 4.50.0.dev broken,"### System Info
+
+- `transformers` version: 4.50.0.dev0
+- Platform: Linux-5.15.0-86-generic-x86_64-with-glibc2.35
+- Python version: 3.12.3
+- Huggingface_hub version: 0.29.2
+- Safetensors version: 0.5.3
+- Accelerate version: 1.2.1
+- Accelerate config:    - compute_environment: LOCAL_MACHINE
+        - distributed_type: NO
+        - mixed_precision: bf16
+        - use_cpu: False
+        - debug: False
+        - num_processes: 1
+        - machine_rank: 0
+        - num_machines: 1
+        - gpu_ids: 0",slow,cpu_consumption,medium,"The issue reports that a model is not utilizing GPU resources (staying on CPU instead) in version 4.49.0 and is broken in 4.50.0.dev, which constitutes a resource efficiency problem where computation is not being offloaded to the appropriate hardware, resulting in higher CPU consumption and slower performance.",cpu_consumption,
+dmlc/xgboost,11247,https://github.com/dmlc/xgboost/issues/11247,Sparse column iter is extremely slow.,https://github.com/dmlc/xgboost/blob/8fc48d03e2a6241ec1892ab1ffba80d4db825c3d/src/common/column_matrix.h#L62,slow,computational_overhead,medium,"The issue identifies a specific function (sparse column iter) that exhibits poor performance, indicating a computational bottleneck or inefficient algorithm that needs optimization.",computational_overhead,
+dmlc/xgboost,10312,https://github.com/dmlc/xgboost/issues/10312,Hang inside NCCL.,"https://buildkite.com/xgboost/xgboost-ci-multi-gpu/builds/5027#018f9e76-44ae-4979-bd6d-c9aa5e0a617d
+
+We ran into something like this before we moved into process-based multi-GPU training. The issue appears to be back now we have thread-based tests again.",Hang,responsiveness_degradation,medium,"A 'hang' in NCCL (Nvidia Collective Communications Library) indicates the system is unresponsive or frozen, which is a responsiveness degradation issue that wastes CPU cycles and degrades user experience.",responsiveness_degradation,
+dmlc/xgboost,7783,https://github.com/dmlc/xgboost/issues/7783,Significant drop in model accuracy with hist method,https://discuss.xgboost.ai/t/xgboost-xgboost-hist-and-lightgbm-benchmark-xgboost-hist-performance-drop/2719,benchmark,not_relevant,medium,"The issue title indicates a problem with model accuracy degradation in the hist method, which is a machine learning correctness issue unrelated to energy efficiency, performance measurement, or resource consumption.",not_relevant,
+dmlc/xgboost,6618,https://github.com/dmlc/xgboost/issues/6618,"Change default evaluation metric for binary:logitraw to logloss, to be consistent with binary:logistic","https://discuss.xgboost.ai/t/why-is-it-so-slow-with-objective-binary-logitraw/2077
+
+> I have observed a big running time difference with objective=“binary:logistic” and objective=“binary:logitraw” in R with xgboost",slow,performance_regression,medium,"The issue reports a measurable slowdown (big running time difference) when using binary:logitraw compared to binary:logistic, indicating a performance regression between two similar objective functions.",performance_regression,
+dmlc/xgboost,6572,https://github.com/dmlc/xgboost/issues/6572,We need a choice between float32 and float64.,"I am trying to convert a forest to a simple Alglib format where the entire forest is stored in a double (float64) array. But because of float32, the wrong leaves are triggered.
+
+```
+float64 = 0.366326530612243 (YES)
+float32 = 0.366326541 (NO)
+338:[f171<0.366326541] yes=483,no=484,missing=483
+```
+
+Video cards support float64, but calculations slow down several times.",slow,performance_regression,medium,"The issue describes a measurable slowdown when using float64 instead of float32 ('calculations slow down several times'), which is a performance regression caused by precision differences in numeric computations.",performance_regression,
+dmlc/xgboost,6006,https://github.com/dmlc/xgboost/issues/6006,Possible slowdown in GPU hist,https://discuss.xgboost.ai/t/cpu-faster-than-gpu-using-xgb-and-xgbclassifier/1772,slowdown|slowdown,performance_regression,medium,"The issue title indicates a potential slowdown in GPU histogram computation, suggesting a measurable performance degradation where CPU execution is faster than expected GPU execution, which aligns with performance regression detection.",performance_regression,
+dmlc/xgboost,5785,https://github.com/dmlc/xgboost/issues/5785,Low performance with dask,"Hi,
+
+I am trying out integration of our xgboost based model with dask [here](https://gitlab.com/adithyav1511/polaris/-/tree/test_multithread) and am using the following function for the training:
+
+```python
+def regression(self, df_in, target_series, model_params):
+    """""" Fit a model to predict target_series with df_in features/columns
+        and retain the features importances in the dependency matrix.
+
+        :param df_in: input dataframe representing the context, predictors.
+     ",CPU usage,responsiveness_degradation,medium,"The issue title explicitly states 'Low performance with dask,' indicating the user is experiencing slow or degraded performance when integrating XGBoost with Dask, which relates to responsiveness and processing efficiency rather than a specific resource metric.",responsiveness_degradation,
+lightgbm-org/LightGBM,3267,https://github.com/lightgbm-org/LightGBM/issues/3267,[fix] Locale independent model load/save,"Hello,
+
+# Issue
+
+With the revert of its PR, this issue became again a concern in Java: https://github.com/microsoft/LightGBM/issues/2890.
+
+At the moment LightGBM uses strtod() and C++ streams to read/write floating point the model file numbers.
+The issue is that Java breaks the initialization to the standard ""C"" locale (see https://github.com/microsoft/LightGBM/pull/2891). Current evidence shows this is true for Java providers that use the C API through SWIG (I suspect MMLSpark's LightGBM",slower|slowdown|benchmark,profiling_benchmarking,medium,"The issue mentions a benchmark reference to compare floating-point conversion performance, and discusses the trade-off of potential slowdown from switching to locale-independent methods, making it primarily about performance measurement and assessment rather than the actual slowdown itself.",profiling_benchmarking,
+lightgbm-org/LightGBM,2658,https://github.com/lightgbm-org/LightGBM/issues/2658,"GPU workload too small (even with large data, large model)","<!--
+Please search your question on previous issues, Stack Overflow (https://stackoverflow.com/questions/tagged/lightgbm) or other search engines before you open a new one.
+-->
+
+<!--
+For bugs and unexpected issues, please provide the following information, so that we could reproduce them on our system.
+-->
+
+## Environment info
+
+Operating System:
+  Windows 10 x64
+
+CPU/GPU model: 
+  CPU: AMD Ryzen 5 2400G 3.6GHz
+  GPU: GTX 1080 Ti 
+  Memory: 11 [GB] on GPU, 64 [GB] on Motherboard
+",cpu load,cpu_consumption,medium,"The issue reports underutilization of GPU resources (15% workload, 1.6GB of 11GB memory used) during model training with large data, which suggests the system is CPU-bound rather than GPU-bound, indicating inefficient GPU offloading and potential CPU overhead in the training pipeline.",cpu_consumption,
+lightgbm-org/LightGBM,2535,https://github.com/lightgbm-org/LightGBM/issues/2535,[python package] lightgbm Dataset.save_binary() affects model train - (#2520) part 2,"Hello,
+
+I had submitted the ticket #2520, please read that before this one as it gives all required context.
+With @guolinke's answer I re-tested using those assumptions but they don't add up in the end or I'm getting something wrong.
+
+I've done some tests with passing the train params to the lgb datasets too and this affects the model building, namely the created trees, even when using save_binary all the time, and changing parameters afterwards changes results again.
+
+This is not good as",freezing,general_resource_waste,medium,"The issue describes inefficient behavior where saving binary datasets affects model training results inconsistently, causing computational waste through redundant retraining and parameter sweeps that yield incoherent results due to the dataset freezing mechanism.",general_resource_waste,
+pandas-dev/pandas,58113,https://github.com/pandas-dev/pandas/issues/58113,ENH: function to concatenate columns with a separator,"### Feature Type
+
+- [X] Adding new functionality to pandas
+
+- [ ] Changing existing functionality in pandas
+
+- [ ] Removing existing functionality in pandas
+
+
+### Problem Description
+
+I am writing a script that will dynamically take a `list` of column names and I'd like to concatenate the `pandas.DataFrame` columns with a separator of my choice. 
+
+For now, I opted to go with this approach: https://stackoverflow.com/a/59618989/9244371
+```python
+df[['Code', 'Period']].astype(str).agg('_'.join,",slow,responsiveness_degradation,medium,"The issue describes a feature request where the current workaround is perceived as 'quite slow' compared to a direct approach, indicating a responsiveness/performance concern with the existing method, though the primary intent is a feature request rather than bug reporting.",responsiveness_degradation,
+pandas-dev/pandas,56065,https://github.com/pandas-dev/pandas/issues/56065,ENH: Expand index types in Series.struct.field method,"### Feature Type
+
+- [X] Adding new functionality to pandas
+
+- [ ] Changing existing functionality in pandas
+
+- [ ] Removing existing functionality in pandas
+
+
+### Problem Description
+
+As mentioned in https://github.com/pandas-dev/pandas/pull/54977#discussion_r1322263726, `pc.struct_field` takes more types than we allow in `Series.struct.field`: https://arrow.apache.org/docs/python/generated/pyarrow.compute.struct_field.html
+
+
+
+### Feature Description
+
+Allow more types in Series.",slower,latency_response_time,medium,"The issue mentions that the alternative solution (repeated struct.field calls) is 'slower', indicating a concern about response time and latency when performing nested field selection operations.",latency_response_time,
+nodejs/node,57446,https://github.com/nodejs/node/issues/57446,Getting an error about closing file handle during garbage collection when using http post,"### Version
+
+23.9.0
+
+### Platform
+
+```text
+windows.11 22631.5039 23H2
+```
+
+### Subsystem
+
+garbage collection during http
+
+### What steps will reproduce the bug?
+
+Not sure how to repo in the general case. I'm using the Ubiquiti API (not documented but widely used)
+```
+            const parms = {
+                method: 'POST',
+                body: JSON.stringify({ username: this.ubntsettings.user, password: this.ubntsettings.pword }),
+                headers: { 'Content-Type': 'application/json'",garbage collection,memory_consumption,medium,"The issue reports an error occurring during garbage collection when making HTTP POST requests, which indicates a potential memory management problem or memory leak that triggers GC errors, rather than a general performance or responsiveness issue.",not_relevant,
+nodejs/node,54784,https://github.com/nodejs/node/issues/54784,Add support for multiple import maps,"### What is the problem this feature will solve?
+
+Import maps currently have to load before any ES module and there can only be a single import map per document. That makes them fragile and potentially slow to use in real-life scenarios: Any module that loads before them breaks the entire app, and in apps with many modules the become a large blocking resource, as the entire map for all possible modules needs to load first.
+
+
+
+### What is the feature you are proposing to solve the problem?
+
+The",slow,io_network_overhead,medium,"The issue describes import maps becoming a 'large blocking resource' that must load entirely before modules, causing delays in real-life scenarios with many modules, which relates to redundant loading overhead and blocking I/O patterns.",latency_response_time,
+facebook/react,35072,https://github.com/facebook/react/issues/35072,[Proposal] Server-Side React Specification with Declarative Side-Effects and Query-Based Selectivity,"**Overview**
+
+This proposal outlines a specification for server-side React code that brings together functional programming principles, declarative side-effects, and intelligent query-based data fetching to improve both developer experience and application performance.
+
+---
+
+**Motivation**
+
+Modern server-side rendering approaches often separate data fetching logic from component logic, leading to waterfall requests and tight coupling between components and data sources. This proposal aims to add",profile,profiling_benchmarking,medium,"This is a proposal for a server-side React specification that emphasizes performance efficiencies through query optimization, batching, and deduplication to reduce round-trips and over-fetching, which relates to performance measurement and assessment of resource consumption improvements.",io_network_overhead,
+facebook/react,28511,https://github.com/facebook/react/issues/28511,Bug: server actions cannot be cancelled or given abort signals,"React version: 18.2.0
+
+## Steps To Reproduce
+
+1. As in #28510, create a server action that has some long-running delay, e.g.: to simulate a large language model call.
+2. There is no API on the client or server to trigger cancellation, or to detect or handle the client navigating away from the page.
+
+Link to code example: https://codesandbox.io/p/devbox/next-14-0-3-forked-7q86s7?file=%2Fapp%2Factions.ts%3A4%2C18&workspaceId=958ee911-ec8f-4ca3-9ce1-668005ecaeb8
+
+## The current behavior
+
+",delay,computational_overhead,medium,"The issue describes long-running server actions that cannot be cancelled, leading to unnecessary computational work being completed on the server even when clients disconnect or navigate away, which represents wasted computational resources.",general_resource_waste,
+facebook/react,27663,https://github.com/facebook/react/issues/27663,Bug: You prioritized Nextjs. I have two questions...,"<!--
+  Please provide a clear and concise description of what the bug is. Include
+  screenshots if needed. Please test using the latest version of the relevant
+  React packages to make sure your issue has not already been fixed.
+-->
+
+React version:
+
+## Steps To Reproduce
+
+1.
+2.
+
+<!--
+  Your bug will get fixed much faster if we can run your code and it doesn't
+  have dependencies other than React. Issues without reproduction steps or
+  code examples may be immediately closed as no",slower,latency_response_time,medium,"The issue describes slower router navigation in Next.js compared to pure React development, which is a latency/response time concern affecting screen switching speed.",not_relevant,
+facebook/react,26936,https://github.com/facebook/react/issues/26936,"Bug: In useEffect, why the same state as setState will also be re-rendered?","Link to code example:
+https://codesandbox.io/s/wonderful-williams-99n76k?file=/src/App.js
+
+React version: 16.8.3 - 18.2.0
+
+## Steps To Reproduce
+
+1. Open codesandbox
+2. Reload and profile
+3. Click button
+![image](https://github.com/facebook/react/assets/68742338/0685f224-514a-436c-ab6b-598bd52768b7)
+
+## The current behavior
+print `console.log(""render"", a, b);` twice
+
+## The expected behavior
+print `console.log(""render"", a, b);` once
+
+Debugging found that the two renders were ca",profile,responsiveness_degradation,medium,"The issue describes unnecessary re-renders caused by state updates with identical values, which wastes CPU cycles and degrades rendering performance without providing user value.",not_relevant,
+facebook/react,26787,https://github.com/facebook/react/issues/26787,"[DevTools Bug] Cannot add node ""1751"" because a node with that id is already in the Store.","### Website or app
+
+local repo
+
+### Repro steps
+
+Loading a React component with the React profiler recording enabled
+
+### How often does this bug happen?
+
+Every time
+
+### DevTools package (automated)
+
+react-devtools-extensions
+
+### DevTools version (automated)
+
+4.27.6-7f8c501f6
+
+### Error message (automated)
+
+Cannot add node ""1751"" because a node with that id is already in the Store.
+
+### Error call stack (automated)
+
+```text
+at chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:2",profiler,profiling_benchmarking,medium,"This is a bug in React DevTools related to the profiler tool functionality, involving duplicate node IDs in the profiler store, which is a profiling/measurement infrastructure issue rather than a direct sustainability concern.",not_relevant,
+webpack/webpack,16097,https://github.com/webpack/webpack/issues/16097,regression due #15899,"> please create small reproducible repo
+
+Here you go:
+https://github.com/jsg2021/webpak-hanging-bundle-example
+
+_Originally posted by @jsg2021 in https://github.com/webpack/webpack/issues/15899#issuecomment-1151461516_",hanging,responsiveness_degradation,medium,"The issue title mentions 'hanging' and references a regression, suggesting the bundle process is freezing or becoming unresponsive, which aligns with responsiveness degradation rather than a specific resource consumption metric.",not_relevant,
+webpack/webpack,15890,https://github.com/webpack/webpack/issues/15890,Compiler.watch bug,"<!-- Please don't delete this template because we'll close your issue -->
+<!-- Before creating an issue please make sure you are using the latest version of webpack. -->
+
+# Bug report
+
+<!-- Please ask questions on StackOverflow or the webpack Gitter. -->
+<!-- https://stackoverflow.com/questions/ask?tags=webpack -->
+<!-- https://gitter.im/webpack/webpack -->
+<!-- Issues which contain questions or support requests will be closed. -->
+
+**What is the current behavior?**
+
+
+**If the curre",delay,not_relevant,medium,"The issue reports a webpack compiler error about concurrent compilations, which is a functional bug unrelated to energy efficiency, performance degradation, resource consumption, or sustainability concerns.",not_relevant,
+webpack/webpack,15043,https://github.com/webpack/webpack/issues/15043,Modules are always suspended and never closed after secondary compilation,"![image](https://user-images.githubusercontent.com/54238499/147196844-53d206da-6add-49eb-8c6a-ab1683d9e197.png)
+
+    ""webpack"": ""^5.65.0"",
+    ""webpack-build-notifier"": ""^2.3.0"",
+    ""webpack-bundle-analyzer"": ""^4.5.0"",
+    ""webpack-cli"": ""^4.9.1"",
+    ""webpack-dev-server"": ""^4.7.1"",
+    ""webpack-merge"": ""^5.8.0"",
+    ""webpack-parallel-uglify-plugin"": ""^2.0.0""
+
+Production profile
+
+```js
+const { resolve } = require('./utils');
+const { devMode } = require('./config');
+const chalk = ",profile,not_relevant,medium,"The issue is about webpack module lifecycle management (modules being suspended and not closed after secondary compilation) rather than energy efficiency, performance degradation, or resource consumption patterns.",not_relevant,
+vercel/next.js,81793,https://github.com/vercel/next.js/issues/81793,Slow loading in mobile device and desktop,"### Link to the code that reproduces this issue
+
+https://github.com/Kaizer228/incantaBackup
+
+### To Reproduce
+
+loading issue
+
+### Current vs. Expected behavior
+
+slow loading
+
+### Provide environment information
+
+```bash
+{
+  ""name"": ""client"",
+  ""version"": ""0.1.0"",
+  ""private"": true,
+  ""scripts"": {
+    ""dev"": ""next dev --turbopack"",
+    ""build"": ""next build"",
+    ""start"": ""next start"",
+    ""lint"": ""next lint""
+  },
+  ""dependencies"": {
+    ""@hookform/resolvers"": ""^5.1.1"",
+    ""@iconify/react"": ""^6.0",Slow,responsiveness_degradation,medium,"The issue reports slow loading on mobile and desktop devices, which describes degraded responsiveness and user experience rather than specific resource consumption metrics.",responsiveness_degradation,
+vercel/next.js,76202,https://github.com/vercel/next.js/issues/76202,Rspack support,"### Link to the code that reproduces this issue
+
+.
+
+### To Reproduce
+
+Currently webpack is very slow on v14 and v15 
+
+### Current vs. Expected behavior
+
+.
+
+### Provide environment information
+
+```bash
+.
+```
+
+### Which area(s) are affected? (Select all that apply)
+
+Not sure
+
+### Which stage(s) are affected? (Select all that apply)
+
+next dev (local)
+
+### Additional context
+
+_No response_",slow,responsiveness_degradation,medium,"The issue reports that webpack is 'very slow' during local development, which indicates unresponsive or sluggish behavior that degrades the development experience, fitting the responsiveness_degradation category.",responsiveness_degradation,
+denoland/deno,32473,https://github.com/denoland/deno/issues/32473,listr2 overwrites subsequent console logs since Deno 2.7.2,"When using the [listr2](https://www.npmjs.com/package/listr2) npm package, since Deno 2.7.2, any console output made immediately after listr2 finishes running is overwritten. This does not happen in Node or in Deno 2.7.1.
+
+```js
+import { Listr } from ""listr2"";
+
+const listrTasks = new Listr(
+  [
+    {
+      title: ""Task 1"",
+      task: async () => {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      },
+    },
+  ],
+);
+await listrTasks.run();
+console.log(""All tasks completed!"")",delay,responsiveness_degradation,medium,"The issue describes console output being overwritten and requiring an artificial delay workaround, which indicates a timing/synchronization problem affecting the responsiveness and correct sequencing of console operations rather than a pure energy efficiency concern.",not_relevant,
+denoland/deno,32064,https://github.com/denoland/deno/issues/32064,Fresh build hangs in canary,"https://github.com/denoland/deno/pull/31975 causes a hang in Fresh 2.0 builds not using Vite, for example in https://github.com/denoland/dotcom (internal link, sorry!).
+
+",hangs,responsiveness_degradation,medium,"The issue describes a 'hang' in Fresh builds, which is an unresponsive behavior that wastes CPU cycles and degrades the build experience, fitting the responsiveness_degradation category.",not_relevant,
+denoland/deno,31554,https://github.com/denoland/deno/issues/31554,`statSyncSuccess` is flaky,"This test is time based an can fail if we hit a slow PR.
+
+https://github.com/denoland/deno/blob/d5b1548eba893d4cc26305f33739a6ca2e6e8c11/tests/unit/stat_test.ts#L63-L78",slow,profiling_benchmarking,medium,"The issue describes a flaky time-based test that fails under slow conditions, indicating a need for better performance measurement and testing methodology rather than an actual resource efficiency problem.",not_relevant,
+angular/angular,64268,https://github.com/angular/angular/issues/64268,HMR (Hot Module Replacement) does not work in combination with JIT,"### Which @angular/* package(s) are relevant/related to the feature request?
+
+_No response_
+
+### Description
+
+Hi, today I noticed that when using the JIT compiler (""aot"": false) the hot module replacement does not work.
+Is this normal and will this be supported any time in the future?
+
+(With AOT enabled, incremental builds are about 300% slower for me. So the combination JIT+HMR would be a delight). 
+
+### Proposed solution
+
+When using the JIT compiler, HMR should be working.
+
+### Alternatives co",slower,performance_regression,medium,"The issue describes a functional regression where HMR does not work with JIT compilation, and mentions that AOT incremental builds are significantly slower (300%), indicating a measurable performance degradation compared to expected behavior.",performance_regression,
+angular/angular,60110,https://github.com/angular/angular/issues/60110,NG0953 is an undocumented breaking behavior should be made optional,"### Which @angular/* package(s) are the source of the bug?
+
+core
+
+### Is this a regression?
+
+Yes
+
+### Description
+
+Angular migrations guide (https://angular.dev/reference/migrations/outputs) suggests to migrate `@Output` decorators to output functions.
+Though it brings in NG0953 errors if output is used after component is destroyed (see #19826 )
+
+NG0953 is not anyhow mentioned in https://angular.dev/reference/migrations/outputs
+
+There's no such page as https://angular.dev/errors/NG0953
+
+Is is no",memory leak|performance issue,memory_consumption,medium,"The issue explicitly mentions that NG0953 'can be an indication of a memory leak or a performance issue' and discusses emitting after component destruction, which is a classic memory leak pattern where references are retained after object lifecycle ends.",memory_consumption,
+sveltejs/svelte,17502,https://github.com/sveltejs/svelte/issues/17502,Looking forward to switching to TSGO,"### Describe the problem
+
+TSC is slow
+
+### Describe the proposed solution
+
+TSGO is so much faster, how can we switch?
+
+### Importance
+
+would make my life easier",slow,responsiveness_degradation,medium,"The issue describes TSC being 'slow' and proposes switching to TSGO because it's 'much faster', which indicates concerns about responsiveness and user experience degradation rather than a specific resource consumption metric.",general_resource_waste,
+sveltejs/svelte,15828,https://github.com/sveltejs/svelte/issues/15828,Weird svg transition behavior,"### Describe the bug
+
+When transitioning a svg in a else if block the svg appears complete, appears completely, disappears and only then transitions in
+Adding a delay to the transition fixes it
+
+### Reproduction
+
+[REPL](https://svelte.dev/playground/88cd61689eda4028a0e6b7118233a023?version=5.28.2#H4sIAAAAAAAACsVXe4_aSBL_KnWevWBOYLAxzMQBVpvR7O4fmd0ol1vpdhidGruBzphuq7sN4Vj2s5_6Ybt5zCTRSXfSDNhVv3pXVxd7j6I19hIv42gLWyJXkOEc7byOtyA5Fl7ysPfkrlAQRfA6lcAPRRGIDc6los2RwJfoKaMSUym8xBuLlJNCQo7ocjLzpJh50xmdSb",delay,responsiveness_degradation,medium,"The issue describes unresponsive SVG transition behavior where elements appear, disappear, and then transition in incorrect order, which is a visual responsiveness degradation that can be fixed by adding a delay, indicating a timing/rendering efficiency problem.",responsiveness_degradation,
+flutter/flutter,185134,https://github.com/flutter/flutter/issues/185134,[iOS][Metal][iPhone17] SIGABRT in InternalFlutterGpu_Texture_AsImage,"### Steps to reproduce
+
+1. Set `FLTEnableImpeller = false` in `ios/Runner/Info.plist`
+   (also tested with `FLTEnableImpeller = true`, issue persists in both cases)
+2. Build a release (or profile) app that contains a ListView with 10+ items, each rendering a network image (e.g. `CachedNetworkImage`)
+3. Launch the app on an iPhone 17
+4. Fully terminate the app (swipe up from app switcher)
+5. Repeat steps 3–4 two or three times so the image disk cache is populated
+6. Cold-start the app again and n",profile,profiling_benchmarking,medium,"This issue reports a crash during texture rendering on iOS with stack traces showing InternalFlutterGpu_Texture_AsImage, which indicates a resource management or profiling-related problem in the GPU rendering pipeline that requires investigation through memory/resource profiling tools to diagnose the root cause.",computational_overhead,
+flutter/flutter,184716,https://github.com/flutter/flutter/issues/184716,`SystemChrome.setPreferredOrientations` Example hangs on android,"### Steps to reproduce
+
+WIP
+
+### Expected results
+
+WIP
+
+### Actual results
+
+WIP
+
+### Code sample
+
+<details open><summary>Code sample</summary>
+
+```dart
+[Paste your code here]
+```
+
+</details>
+
+
+### Screenshots or Video
+
+<details open>
+<summary>Screenshots / Video demonstration</summary>
+
+[Upload media here]
+
+</details>
+
+
+### Logs
+
+<details open><summary>Logs</summary>
+
+```console
+[Paste your logs here]
+```
+
+</details>
+
+
+### Flutter Doctor output
+
+<details open><summary>Doctor output</summary>
+
+``",hangs,responsiveness_degradation,medium,"The issue reports that an example involving SystemChrome.setPreferredOrientations 'hangs' on Android, which indicates unresponsive or freezing behavior that degrades user experience and wastes CPU cycles waiting for a response.",responsiveness_degradation,
+flutter/flutter,181590,https://github.com/flutter/flutter/issues/181590,WASM compiler crashes during large application compilation,"### Steps to reproduce
+
+Hi,
+I'm trying to compile to WASM a large web application aleady running fine in javascript mode. We removed all code bound to ""dart:html"", tested the app and tried to compile it to wasm.
+The compiler works for a while (136 seconds exactly on an i9 with 64gb of ram and Windows) and then crashes with this error:
+
+
+```console
+Target dart2wasm failed: ProcessException: Process exited abnormally with exit code 254:
+Error: Wasm compilation failed while optimizing output
+[parse",profile,profiling_benchmarking,medium,"The issue describes a compiler crash during WASM compilation of a large application, which is fundamentally a problem with measuring and understanding resource consumption during the compilation process (the compiler runs for exactly 136 seconds before crashing), making it relevant to profiling and performance measurement rather than a direct resource efficiency problem.",general_resource_waste,
+flutter/flutter,177893,https://github.com/flutter/flutter/issues/177893,MediaQuery returning size of screen is 0 initially in 3.32.7 but working fine in 3.24.5,"### Steps to reproduce
+
+1. clone and run this repo in 3.24.5 : https://github.com/akshatAndMohit/sample_flutter_app 
+2. clone and run this repo in 3.32.7 in android  : https://github.com/akshatAndMohit/sample_flutter_app 
+3. clone and run this repo in 3.32.7 in ios  : https://github.com/akshatAndMohit/sample_flutter_app 
+
+
+actual results:
+1. working fine 
+2. not working fine
+3. working fine
+
+
+working fine means
+1.media query should not rebuild widget again
+2.media query should not return zero si",profiler,profiling_benchmarking,medium,"The issue involves investigating a performance regression in MediaQuery behavior across Flutter versions using a reproducible test case, which is a profiling/benchmarking activity to identify where the regression occurred.",performance_regression,
+square/okhttp,8541,https://github.com/square/okhttp/issues/8541,🙉Why is the SSE event callback slow?,"2024-09-21 09:21:21.513  7529-7984  AliSseManager                          E  --> POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation h2
+2024-09-21 09:21:21.513  7529-7984  AliSseManager                          E  Authorization: xxx
+2024-09-21 09:21:21.513  7529-7984  AliSseManager                          E  Accept-Encoding: 
+2024-09-21 09:21:21.513  7529-7984  AliSseManager                          E  Accept: text/event-stream
+2024-09-21 09:21:21.513  7529-",slow,responsiveness_degradation,medium,"The issue title explicitly asks why the SSE event callback is slow, indicating degraded responsiveness in handling Server-Sent Events callbacks, which wastes CPU cycles and degrades user experience.",responsiveness_degradation,
+square/okhttp,7394,https://github.com/square/okhttp/issues/7394,Get the server settings that are sent back for an HTTP/2 connection,"I want to make a client call to get the HTTP/2 settings that the server returns for an HTTP/2 call. I want to use those settings to configure my connection pool accordingly. This is what the nghttp returns
+
+```
+user@machine ~ % nghttp -nv http://localhost:8443/healthz
+[  0.014] Connected
+[  0.017] send SETTINGS frame <length=12, flags=0x00, stream_id=0>
+          (niv=2)
+          [SETTINGS_MAX_CONCURRENT_STREAMS(0x03):100]
+          [SETTINGS_INITIAL_WINDOW_SIZE(0x04):65535]
+[  0.017] ",connection pool,general_resource_waste,medium,"The issue is about accessing HTTP/2 server settings to optimize connection pool configuration, which relates to efficient resource management and avoiding wasteful connection handling, but does not fit into more specific energy or performance categories.",general_resource_waste,
+square/okhttp,7020,https://github.com/square/okhttp/issues/7020,Proactively warn of bad connection state,"Regardless of the outcome of https://github.com/square/okhttp/issues/7016
+
+It seems like we should do more to warn when the Http/2 connection is in a bad state.  Maybe a stalled stream in the EventListener that indicates either server is stuck, or client has a connection leak.
+
+Maybe it's just Platform.log, but ideally something the client could programmatically respond to and take action.",stalled|connection leak,general_resource_waste,medium,"The issue addresses detecting and warning about connection leaks and stalled HTTP/2 streams, which represent resource waste through improper connection management, but does not fit more specific categories like memory/CPU consumption or I/O overhead.",general_resource_waste,
+square/okhttp,6813,https://github.com/square/okhttp/issues/6813,MockWebServer issues with github CI,"Related to https://github.com/square/okhttp/pull/6811
+
+Issue surfaces like miningmadness.com vs MiningMadness.com for 127.0.0.1.  Imagine the host file has a bunch of blockholed hosts similar to https://gist.github.com/Jolg42/100b52fd6d88ac81740f2cb5086c9b55
+
+Probably also causes delays.  But what should the behaviour be for MockWebServer.getHostName() and RecordedRequest.requestUrl which contains a hostname involving a reverse dns lookup.",delays,latency_response_time,medium,"The issue mentions that reverse DNS lookup behavior 'probably also causes delays' in MockWebServer, which relates to increased latency and response time degradation.",latency_response_time,
+square/okhttp,5713,https://github.com/square/okhttp/issues/5713,RejectedExecutionException because of sendDegradedPingLater,"Hello, 
+
+Since we have updated our Android app DAVx⁵ from okhttp 3.12.5 to 3.12.7, we start receiving these exceptions: 
+
+```
+java.util.concurrent.RejectedExecutionException: 
+  at java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution (ThreadPoolExecutor.java:2104)
+  at java.util.concurrent.ThreadPoolExecutor.reject (ThreadPoolExecutor.java:848)
+  at java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute (ScheduledThreadPoolExecutor.java:334)
+  at java.util.conc",delayed,computational_overhead,medium,"The issue describes a RejectedExecutionException caused by thread pool exhaustion when scheduling delayed ping operations, which represents unnecessary computational overhead and scheduler contention introduced in a version update.",computational_overhead,
+square/retrofit,3799,https://github.com/square/retrofit/issues/3799,[Feature Request] Being able to throttle / simulate a slow connection,"Hi team. Do you plan to support this? For those who need to test a very slow http client, for instance.",slow,profiling_benchmarking,medium,"This feature request is about testing and simulating slow network conditions to measure how an HTTP client performs under degraded connectivity, which is a performance assessment and testing tool use case.",profiling_benchmarking,
+square/retrofit,3467,https://github.com/square/retrofit/issues/3467,Make ConnectionPool Executor customizable.,"I wish to have the ability to use different executors for Retrofit connection pool.
+The exact issue is: I use spring and I want to make my clients security-aware, so I need to use DelegatingSecurityContextExecutor
+
+Right now retrofit executor variable is a static final one, no there are no changes to customize that.
+
+```java
+ public final class RealConnectionPool {
+    private static final Executor executor = new ThreadPoolExecutor(0 /* corePoolSize */,
+      Integer.MAX_VALUE /* maximum",connection pool,general_resource_waste,medium,"The issue requests customization of the ConnectionPool executor to use a security-aware executor, which is a resource management and configuration concern related to thread pool efficiency and proper resource allocation rather than a specific performance problem.",general_resource_waste,
+square/retrofit,3144,https://github.com/square/retrofit/issues/3144,JVM hangs after request completion,"*Versions*
+- Kotlin: 1.3.40
+- Retrofit: 2.6.0
+
+I created a new Kotlin project and tried to use Retrofit, but it seems to hang the JVM after the `main` function completes for no apparent reason. I've created a minimal repro in [this repo](https://github.com/tkindy/retrofit-hang-repro):
+
+```kt
+fun main() {
+    println(""Building service"")
+    val service: ExampleService = Retrofit.Builder()
+        .baseUrl(""https://example.org"")
+        .build()
+        .create(ExampleService::class.ja",hangs,computational_overhead,medium,"The issue describes the JVM hanging and remaining alive for several minutes after request completion, suggesting background threads or resource cleanup processes are consuming CPU cycles unnecessarily, which constitutes computational overhead rather than just slow responsiveness.",computational_overhead,
+square/retrofit,2828,https://github.com/square/retrofit/issues/2828,retrofit not get byte array,"Hi ,
+I use wcf service mine method return one object (Model.cs) model.cs in 
+public string Name {get;set;}
+public string Surname {get;set;}
+public byte[] foto1 {get;set;}
+public byte[] foto2 {get;set}
+
+property.
+Retrofit get object no seriliaze end response time very log but IOS alamofire no problem.
+I want the object not stream 
+",response time,latency_response_time,medium,"The issue reports that Retrofit has very long response times when deserializing byte array properties from a WCF service, compared to iOS Alamofire which has no problem, indicating a latency/response time degradation issue.",latency_response_time,
+coil-kt/coil,3213,https://github.com/coil-kt/coil/issues/3213,SingletonImageLoader.Factory newImageLoader‘s parameter should be application context,"**Describe the bug**
+A clear description of what the bug is. [Enable logging](https://coil-kt.github.io/coil/faq/#how-do-i-enable-logging) and attach any stack traces. You can also check the `onError` parameter of `AsyncImage`/`SubcomposeAsyncImage`/`rememberAsyncImagePainter`.
+
+[source code](https://github.com/coil-kt/coil/blob/2ea5a87332be7eaea91c5a4d4224ad5c762540a1/coil/src/commonMain/kotlin/coil3/SingletonImageLoader.kt#L86)
+``` kotlin
+    /**
+     * Create and set the new singleton [ImageL",memory leak,not_relevant,medium,"The issue is about incorrect context type being passed to a factory method (Activity vs Application context), which is a bug in API design/implementation, not about memory leaks, energy efficiency, performance degradation, or resource consumption.",not_relevant,
+coil-kt/coil,1106,https://github.com/coil-kt/coil/issues/1106,crossfade lead to the activity lifecycle's destroy delay,"version:1.4.0
+
+
+This is simple project, I test Activity's lifecycle with coil, this project contais two Activity;
+1: load image in first activity with crossfade property
+2: turn to the second Activity
+3: finish second Activity
+
+logcat print logs (callback second Activity destroy wait 5seconds )",delay,responsiveness_degradation,medium,"The issue describes a 5-second delay in Activity destruction lifecycle callback when using crossfade, which represents degraded responsiveness and wasted CPU cycles during the lifecycle management process.",responsiveness_degradation,
+coil-kt/coil,1071,https://github.com/coil-kt/coil/issues/1071,crossfade  lead to  the activity lifecycle's destroy  delay,"**Describe the bug**
+hi, i use the crossfade , it can lead to delay  the activity's lifecycle
+
+**To Reproduce**
+How can we reproduce this? Please attach a small project that reproduces the bug.
+
+**Version**
+1.4.0
+",delay,responsiveness_degradation,medium,"The issue describes a crossfade animation feature causing delays in the activity lifecycle's destroy phase, which represents unresponsive or delayed behavior that impacts user experience.",responsiveness_degradation,
+coil-kt/coil,835,https://github.com/coil-kt/coil/issues/835,Use gif maby to be onDestory delay?,"**Describe the bug**
+I use gif on Recyclerview adapter，when to Page2Activity，then Page2Activity finish.  I find Page2Activity onDestory delay on SDK_INT<=28 Devices.
+
+**Version**
+1.3.1
+
+",delay,responsiveness_degradation,medium,"The issue describes a delay in the onDestroy lifecycle method when finishing an Activity on older Android devices while using GIF rendering, which indicates sluggish/delayed behavior that degrades responsiveness and wastes CPU cycles.",responsiveness_degradation,
+coil-kt/coil,148,https://github.com/coil-kt/coil/issues/148,Clear Coil Cache,"**Is your feature request related to a problem? Please describe.**
+I have a project where I update the user's profile photo. It just uses the same URL but updates the content. When I try to reload it, (I think) it just gets the value from the cache. 
+
+**Describe the solution you'd like**
+Maybe a `load(url) { clearCache() } `
+or a ` load(url, useCache = false) { ... }`
+
+Or am I missing something here? Using either the `networkCachePolicy`, `diskCachePolicy`, or `memoryCachePolicy` doesn't ",profile,general_resource_waste,medium,"The issue describes unnecessary cache retention causing redundant data fetches and resource waste when profile content changes, which is a general efficiency problem not fitting more specific resource consumption categories.",general_resource_waste,
+bumptech/glide,3713,https://github.com/bumptech/glide/issues/3713,Cannot load image from CipherInputStream,"<!--
+Please fill in the below fields with some data to help us best diagnose the issue.
+The more specific you are, the better! You can help a lot by not making us ask these questions.
+Feel free to remove any irrelevant parts that you know are not related to the issue.
+Any HTML comment like this will be stripped when rendering markdown, no need to delete them.
+-->
+
+
+<!-- What version of Glide you're running, for example: 3.7.1 | 3.8.0-SNAPSHOT | 4.0.0-SNAPSHOT
+It's essentially the versio",OOM,not_relevant,medium,"The issue is about loading encrypted images from CipherInputStream in Glide, which is a functional/compatibility problem unrelated to energy efficiency, performance degradation, resource consumption, or sustainability concerns.",not_relevant,
+bumptech/glide,3510,https://github.com/bumptech/glide/issues/3510,onResourceReady called again after pauseAllRequests.,"<!--
+Please fill in the below fields with some data to help us best diagnose the issue.
+The more specific you are, the better! You can help a lot by not making us ask these questions.
+Feel free to remove any irrelevant parts that you know are not related to the issue.
+Any HTML comment like this will be stripped when rendering markdown, no need to delete them.
+-->
+
+
+<!-- What version of Glide you're running, for example: 3.7.1 | 3.8.0-SNAPSHOT | 4.0.0-SNAPSHOT
+It's essentially the versio",memory usage,not_relevant,medium,"The issue appears to be about a functional bug with onResourceReady being called unexpectedly after pauseAllRequests, not about memory consumption, energy efficiency, or resource waste despite the keyword match.",not_relevant,
+bumptech/glide,2560,https://github.com/bumptech/glide/issues/2560,Race condition with memory cache?,"<!--
+Please fill in the below fields with some data to help us best diagnose the issue.
+The more specific you are, the better! You can help a lot by not making us ask these questions.
+Feel free to remove any irrelevant parts that you know are not related to the issue.
+Any HTML comment like this will be stripped when rendering markdown, no need to delete them.
+-->
+
+
+<!-- What version of Glide you're running, for example: 3.7.1 | 3.8.0-SNAPSHOT | 4.0.0-SNAPSHOT
+It's essentially the versio",delay,not_relevant,medium,"The issue describes a race condition in memory cache behavior with incomplete details, but does not address energy efficiency, resource consumption, performance degradation, latency, or benchmarking—it appears to be a functional bug unrelated to sustainability.",not_relevant,
+google/ExoPlayer,11325,https://github.com/google/ExoPlayer/issues/11325,Quick black flickering before starting video,"### Bug
+
+Hi team,
+I am working on an app and we are using exoplayer. I am releasing player when fragment destroy and initialising new instance when fragment loads again but still facing a quick black flickering before video loads.
+Can you guys please help me out with the issue?
+
+Please take a look at below fragment.
+
+Looking forward to hearing from you guys soon.
+
+package de.etherapists.session.lib.presentation.yoga
+
+```
+@AndroidEntryPoint
+class YogaSessionFragment(
+    private val ",DELAY,responsiveness_degradation,medium,"The issue describes a visual flickering/delay before video playback starts, which is a responsiveness and user experience degradation problem rather than a resource consumption or efficiency issue.",responsiveness_degradation,
+realm/realm-java,6967,https://github.com/realm/realm-java/issues/6967,Sync upload timeouts,"Upload operations are sometimes stalling. 
+
+The attached log shows the symptom. Android around `2020-06-24 08:25:25.952` and server around `2020-06-24T06:25:26`.
+
+",stalling,responsiveness_degradation,medium,"The issue describes upload operations 'stalling', which indicates unresponsive or freezing behavior that degrades user experience and wastes system resources waiting for I/O completion.",responsiveness_degradation,
+realm/realm-java,6426,https://github.com/realm/realm-java/issues/6426,Selected backlink closures for subscriptions,"See Epic: [realm/engineering#13](https://github.com/realm/engineering/issues/13)
+Helps unblock a adapter performance issue. ",performance issue,not_relevant,medium,"The issue is a stub referencing an epic with minimal detail; while it mentions 'adapter performance issue,' it lacks concrete information about what performance problem exists, what metrics are affected, or how resources are being wasted, making it impossible to classify into a specific sustainability category.",not_relevant,
+realm/realm-java,5703,https://github.com/realm/realm-java/issues/5703,"Random crashes, Huge instabilities with latest 5 version(s) (double free, RealmFinalizing..etc.)","We're developing an application that heavily relies on Realm. We moved out from SQLite/SnappyDB since after benchmarking we found Realm outperform them all.
+
+For the past period we've tried everything and every design/execution/transaction pattern possible to avoid random crashes allover our application, practically we rewrote everything related to DB around 3 or 4 times allover without any luck trying to avoid humongous amount of crashs.
+
+The crashes are not consistent, happens everywhere, ",benchmarking,profiling_benchmarking,medium,"The issue mentions benchmarking as the reason for choosing Realm over SQLite/SnappyDB, and involves performance measurement comparisons, though the primary focus is actually on crashes related to memory management rather than benchmarking methodology itself.",profiling_benchmarking,
+traefik/traefik,11943,https://github.com/traefik/traefik/issues/11943,Proposal to reintroduce lingeringTimeout,"### Welcome!
+
+- [x] Yes, I've searched similar issues on [GitHub](https://github.com/traefik/traefik/issues) and didn't find any.
+- [x] Yes, I've searched similar issues on the [Traefik community forum](https://community.traefik.io) and didn't find any.
+
+### What did you expect to see?
+
+Proposal to reintroduce lingeringTimeout changes: https://github.com/traefik/traefik/pull/10569 (reverted in https://github.com/traefik/traefik/pull/10599)
+
+The main issue when lingeringTimeout was introduced was",slower,io_network_overhead,medium,"The issue discusses timeout configurations for handling large uploads and slower network connections, which relates to managing network I/O overhead and preventing resource waste from incomplete or hung connections.",io_network_overhead,
+traefik/traefik,8862,https://github.com/traefik/traefik/issues/8862,ECS - Load Balancer Health Check fails with 400/429 errors,"### Welcome!
+
+- [X] Yes, I've searched similar issues on [GitHub](https://github.com/traefik/traefik/issues) and didn't find any.
+- [X] Yes, I've searched similar issues on the [Traefik community forum](https://community.containo.us) and didn't find any.
+
+### What did you do?
+
+I am looking to enable [health check](https://doc.traefik.io/traefik/routing/services/#health-check) on my ECS services and have added the below in the ECS task definition
+
+```json
+        ""dockerLabels"": {
+           ",delay,io_network_overhead,medium,"The issue describes health check requests causing 400/429 errors and service failures, which suggests excessive or problematic health check polling creating network overhead and impacting service availability.",io_network_overhead,
+duckdb/duckdb,20664,https://github.com/duckdb/duckdb/issues/20664,Compression is not happening for (long) strings?,"### What happens?
+
+I am trying to get some data compressed. I originally used the Python API, but then could also not get it working with the commandline client. I also replicated the zstd store benchmark on the commandline, forcing compression to either zstd or fsst, and no compression happens either. When I shorten the strings from 4096 to 4095 characters, fsst is applied, but not zstd. Interestingly enough, when I run the benchmark via the benchmark runner, zstd compression *does* happen on 4",benchmark,profiling_benchmarking,medium,"The issue involves comparing compression behavior between manual query execution and benchmark runner execution, which is fundamentally about benchmarking and performance measurement rather than direct resource consumption.",profiling_benchmarking,
+ImageMagick/ImageMagick,8281,https://github.com/ImageMagick/ImageMagick/issues/8281,Convert command,"### ImageMagick version
+
+7.1.1.47-1
+
+### Operating system
+
+Linux
+
+### Operating system, version and so on
+
+Nobara 42
+
+### Description
+
+Bash command outputs that convert is deprecated use magick instead or magick convert.  so without the word convert nothing happens ie just using magick fails. but doesnt say why it fails program completes with no output or hangs at next step. magick convert works but still sends error message of convert deprecated.
+
+### Steps to Reproduce
+
+write any bash script u",hangs,responsiveness_degradation,medium,"The issue describes a program that 'hangs at next step' or 'completes with no output' when using the magick command without 'convert', indicating unresponsive or freezing behavior that degrades user experience.",responsiveness_degradation,
+ImageMagick/ImageMagick,6561,https://github.com/ImageMagick/ImageMagick/issues/6561,Avoid GraphicsAlphaBits for PDF conversion,"### ImageMagick version
+
+7.1.1-16
+
+### Operating system
+
+Linux
+
+### Operating system, version and so on
+
+Debian GNU/Linux unstable
+
+### Description
+
+PDF conversion call ghostscript with the parameters GraphicsAlphaBits and TextAlphaBits set to 4 (unless you turn off anti-aliasing with `magick +antialias`). This causes problems with numerous PDF files, at least with ghostscript version 10+. (See https://bugs.ghostscript.com/show_bug.cgi?id=707023 for a list of some of the reported issues on their",profile,profiling_benchmarking,medium,"This issue reports a problem with PDF conversion parameters (GraphicsAlphaBits) that cause performance/compatibility issues, and includes reproduction steps with verbose output showing resource measurements (memory usage in MiB), which relates to performance profiling and benchmarking of the conversion process.",not_relevant,
+ImageMagick/ImageMagick,2522,https://github.com/ImageMagick/ImageMagick/issues/2522,Data races in EdgeY,"### Prerequisites
+
+- [ y] I have written a descriptive issue title
+- [ y] I have verified that I am using the latest version of ImageMagick
+- [ y] I have searched [open](https://github.com/ImageMagick/ImageMagick/issues) and [closed](https://github.com/ImageMagick/ImageMagick/issues?q=is%3Aissue+is%3Aclosed) issues to ensure it has not already been reported
+
+### Description
+<!-- A description of the bug or feature -->
+
+
+We found a data race in function EdgeY which has been reproduced u",benchmark,computational_overhead,medium,"The issue reports data races detected by ThreadSanitizer in concurrent code (EdgeY function with OpenMP), which indicates lock contention and synchronization overhead that increases computational waste in multi-threaded execution.",computational_overhead,
+caddyserver/caddy,4245,https://github.com/caddyserver/caddy/issues/4245,Proxy load balancing retry issues,"There's a few different points to talk about here.
+
+---
+
+Firstly -- I've been playing around a bit with `lb_try_duration` and I think this doesn't necessarily always have the desired effect because of when the ""duration"" starts. The timer for `lb_try_duration` starts right when the [`reverse_proxy` module gets the request](https://github.com/caddyserver/caddy/blob/124ba1ba714220322c65625012c564f89b75bfc9/modules/caddyhttp/reverseproxy/reverseproxy.go#L399).
+
+This sounds fine in isolation, ",slow,computational_overhead,medium,"The issue describes inefficient retry logic in proxy load balancing where timing mechanisms cause unnecessary waiting and failed retry attempts, resulting in wasted computational resources and suboptimal resource utilization during failover scenarios.",computational_overhead,
+caddyserver/caddy,4126,https://github.com/caddyserver/caddy/issues/4126,How does caddy2 adjust the number of support threads so that more people can access it?,"I found that my caddy server encountered an access bottleneck, but I have no way to know how to check the number of threads supported by caddy. Can you give a way to view caddy support threads? And how to adjust the parameters?",bottleneck,computational_overhead,medium,"The user reports an access bottleneck and is asking about thread configuration to handle more concurrent users, which relates to computational overhead and resource capacity management.",computational_overhead,
+keras-team/keras,21916,https://github.com/keras-team/keras/issues/21916,`jax.errors.ConcretizationTypeError` in Splash attention during `model.generate`,"# Description
+When calling model.generate, a jax.errors.ConcretizationTypeError is thrown from the Splash attention kernel. The model then falls back to the native JAX dot_product_attention.
+
+Although the fallback mechanism works, this error generates a long traceback for every single call to model.generate. This is filling up log files, making them noisy and difficult to inspect.
+
+The error appears to be a JAX tracing issue where a concrete value is expected but an abstract tracer value is rece",benchmark,profiling_benchmarking,medium,"The issue involves a benchmarking context where a performance optimization (Splash attention kernel) is being tested but failing, requiring fallback to standard implementation; the mention of 'benchmark' in the traceback path and the focus on kernel performance measurement aligns with profiling/benchmarking assessment.",not_relevant,
+microsoft/vscode,311071,https://github.com/microsoft/vscode/issues/311071,Codechef data load so slow even fetching answer,"ADD ISSUE DESCRIPTION HERE
+
+Version: 1.94.0
+Commit: d78a74bcdfad14d5d3b1b782f87255d802b57511
+User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36
+Embedder: unknown
+
+<!-- generated by web issue reporter -->",slow,responsiveness_degradation,medium,"The issue reports slow data loading and fetching behavior, which describes unresponsive/slow performance that degrades user experience, fitting the responsiveness_degradation category.",responsiveness_degradation,
+microsoft/vscode,310117,https://github.com/microsoft/vscode/issues/310117,language model unavailable,"
+Type: <b>Performance Issue</b>
+
+the a.i chating keep writing language model unavailable and unresponsive and i have done so many things i dont know what exactly could be the course of the issue
+
+",unresponsive|Performance Issue,not_relevant,medium,"The issue describes a language model service returning 'unavailable' errors and unresponsive behavior, but this appears to be a service availability/reliability problem rather than a resource efficiency, performance optimization, or sustainability concern.",not_relevant,
+microsoft/vscode,308296,https://github.com/microsoft/vscode/issues/308296,"Enable `send_to_terminal` to access fg terminals, then remove LLM assessing of prompt for input for all","We currently call to an LLM to ask if freeform input is being requested. We should instead defer to the agent, as it can now run requests to write to the terminal directly.
+
+We could add to the `send_to_terminal` a button to instead `Focus` the terminal.
+
+In order to support this, we need to enable the `send_to_terminal` tool to access fg terminals. We'd also probably need to update benchmark tests that check for prompts for input and instead confirm that `send_to_terminal` is invoked.
+
+This wou",benchmark,profiling_benchmarking,medium,"The issue mentions updating benchmark tests to check for prompts and confirm tool invocation, which relates to performance measurement and testing infrastructure rather than direct resource efficiency concerns.",profiling_benchmarking,
+microsoft/vscode,308011,https://github.com/microsoft/vscode/issues/308011,Agent does not process request for delayed loop in foreground terminal efficiently,"Ref #307987
+
+On Windows, prompt ""Run 1 to 5 in foreground terminal with 4 seconds sleep between each print""
+
+Expected: the agent starts with a foreground terminal, the foreground terminal becomes a background terminal, and the agent starts polling it and acknowledging once it finishes.
+Actual: the agent continues testing the foreground terminal.
+
+<img width=""823"" height=""971"" alt=""Agent tries multiple different approaches to run the delayed loop"" src=""https://github.com/user-attachments/assets/f",delayed,responsiveness_degradation,medium,"The issue describes inefficient behavior where the agent continues testing a foreground terminal instead of properly transitioning it to background and polling, resulting in wasted CPU cycles and degraded user experience.",responsiveness_degradation,
+microsoft/vscode,307331,https://github.com/microsoft/vscode/issues/307331,copilot more slow than cursor using same llm,"
+Type: <b>Feature Request</b>
+
+copilot more slow than cursor using same llm
+i like vscode so much!!! good luck~
+
+VS Code version: Code 1.114.0 (Universal) (e7fb5e96c0730b9deb70b33781f98e2f35975036, 2026-04-01T09:27:11Z)
+OS version: Darwin arm64 24.5.0
+Modes:
+
+
+<!-- generated by issue reporter -->",slow,responsiveness_degradation,medium,"The issue reports that Copilot is slower than Cursor when using the same LLM, describing a performance degradation that affects user responsiveness and experience rather than measuring specific resource metrics.",responsiveness_degradation,
+microsoft/vscode,307330,https://github.com/microsoft/vscode/issues/307330,copilot more slow than cursor using same llm,"
+Type: <b>Feature Request</b>
+
+copilot more slow than cursor using same llm
+i like vscode so much!!! good luck~
+
+VS Code version: Code 1.114.0 (Universal) (e7fb5e96c0730b9deb70b33781f98e2f35975036, 2026-04-01T09:27:11Z)
+OS version: Darwin arm64 24.5.0
+Modes:
+
+
+<!-- generated by issue reporter -->",slow,responsiveness_degradation,medium,"The issue reports that Copilot is slower than Cursor when using the same LLM, which describes degraded responsiveness and performance that impacts user experience.",responsiveness_degradation,
+microsoft/vscode,307157,https://github.com/microsoft/vscode/issues/307157,very slow to open,"ADD ISSUE DESCRIPTION HERE
+
+Version: 1.114.0
+Commit: e7fb5e96c0730b9deb70b33781f98e2f35975036
+User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0
+Embedder: codespaces
+
+<!-- generated by web issue reporter -->",slow,responsiveness_degradation,medium,"The issue reports that the application is 'very slow to open', describing a responsiveness degradation problem where the user experience is negatively affected by slow opening behavior.",responsiveness_degradation,
+microsoft/vscode,307049,https://github.com/microsoft/vscode/issues/307049,Stuck on compacting and Analyzing,"
+Type: <b>Performance Issue</b>
+
+1) after a series of actions
+2) closed VS code and re-entered instruction (easy one), same result
+
+Extension version: 0.42.2
+VS Code version: Code 1.113.0 (cfbea10c5ffb233ea9177d34726e6056e89913dc, 2026-03-24T15:07:18+01:00)
+OS version: Windows_NT x64 10.0.26200
+Modes:
+
+
+<!-- generated by issue reporter -->",Performance Issue,responsiveness_degradation,medium,"The issue describes the extension becoming 'stuck' during compacting and analyzing operations, indicating unresponsive behavior that degrades user experience, though limited details prevent higher confidence.",responsiveness_degradation,
+microsoft/vscode,306910,https://github.com/microsoft/vscode/issues/306910,Froze,"
+Type: <b>Performance Issue</b>
+
+after recieving the followin prompt froze twice: 1. Refactor the result logger in cell 8 so that each training run records:
+   - run_type
+   - run_number
+   - epochs
+   - hidden_layers
+   - nodes_per_layer
+   - training_time
+   - train_mse
+
+2. For each run_type, execute the training workflow and then run evaluate.ipynb after each training run to capture the evaluation result.
+
+3. Repeat the full train + evaluate process 10 times for each run_type. Use the evaluat",Performance Issue,responsiveness_degradation,medium,"The issue reports the application freezing during execution of a training workflow with multiple runs and evaluations, which is a clear example of unresponsive behavior that degrades user experience.",responsiveness_degradation,
+microsoft/vscode,306694,https://github.com/microsoft/vscode/issues/306694,Codex corporation,"
+Type: <b>Bug</b>
+
+> Issue troubleshooting has identified that the issue is caused by your configurations. Please report the issue by exporting your configurations using ""Export Profile"" command and share the file in the issue report. 
+
+work with codex is preety slow , sometimes corrupt
+
+Extension version: 0.41.2
+VS Code version: Code 1.113.0 (cfbea10c5ffb233ea9177d34726e6056e89913dc, 2026-03-24T15:07:18+01:00)
+OS version: Linux x64 6.17.0-19-generic
+Modes:
+
+<details><summary>Logs</summary>
+<pre",slow|Profile,responsiveness_degradation,medium,"The issue describes that 'work with codex is pretty slow' and mentions occasional corruption, indicating unresponsive or degraded performance that affects user experience, though the logs provided do not show specific profiling data or root cause analysis.",responsiveness_degradation,
+microsoft/vscode,306665,https://github.com/microsoft/vscode/issues/306665,bug chatnot not response,"
+Type: <b>Performance Issue</b>
+
+bug chatnot not response
+
+Extension version: 0.41.2
+VS Code version: Code 1.113.0 (cfbea10c5ffb233ea9177d34726e6056e89913dc, 2026-03-24T15:07:18+01:00)
+OS version: Windows_NT x64 10.0.22621
+Modes:
+
+<details>
+<summary>System Info</summary>
+
+|Item|Value|
+|---|---|
+|CPUs|Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (12 x 2904)|
+|GPU Status|2d_canvas: enabled<br>GPU0: VENDOR= 0x10de, DEVICE=0x128b [NVIDIA GeForce GT 710], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=27.21.14.56",Performance Issue,responsiveness_degradation,medium,"The issue title 'bug chatnot not response' indicates the extension is unresponsive, which is a classic symptom of responsiveness degradation that wastes CPU cycles and degrades user experience.",responsiveness_degradation,
+microsoft/vscode,306621,https://github.com/microsoft/vscode/issues/306621,unable to proceed prompt tasks,"
+Type: <b>Bug</b>
+
+hang error
+
+
+Extension version: 0.41.2
+VS Code version: Code 1.113.0 (cfbea10c5ffb233ea9177d34726e6056e89913dc, 2026-03-24T15:07:18+01:00)
+OS version: Windows_NT x64 10.0.26200
+Modes:
+
+<details>
+<summary>System Info</summary>
+
+|Item|Value|
+|---|---|
+|CPUs|Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz (8 x 1896)|
+|GPU Status|2d_canvas: enabled<br>GPU0: VENDOR= 0x8086, DEVICE=0x5917 [Intel(R) UHD Graphics 620], DRIVER_VENDOR=Intel, DRIVER_VERSION=30.0.101.1122 *ACTIVE*<br>GPU1: VENDO",hang,responsiveness_degradation,medium,"The issue reports a 'hang error' preventing prompt tasks from proceeding, which describes unresponsive behavior that degrades user experience and wastes CPU cycles.",responsiveness_degradation,
+microsoft/vscode,305503,https://github.com/microsoft/vscode/issues/305503,Global rate limit.,"
+Type: <b>Performance Issue</b>
+
+i am using copilot pro + and Hiting this issue. 
+
+VS Code version: Code 1.113.0 (cfbea10c5ffb233ea9177d34726e6056e89913dc, 2026-03-24T15:07:18+01:00)
+OS version: Windows_NT x64 10.0.19045
+Modes:
+
+<details>
+<summary>System Info</summary>
+
+|Item|Value|
+|---|---|
+|CPUs|Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz (8 x 2112)|
+|GPU Status|2d_canvas: enabled<br>GPU0: VENDOR= 0x8086, DEVICE=0x3ea0 [Intel(R) UHD Graphics 620], DRIVER_VENDOR=Intel, DRIVER_VERSION=31.0.101.213",Performance Issue,not_relevant,medium,"The issue mentions 'Global rate limit' and is labeled as a Performance Issue, but the body only contains system information and does not describe any actual performance problem, resource consumption issue, or efficiency concern related to the rate limiting.",not_relevant,
+quarkusio/quarkus,53320,https://github.com/quarkusio/quarkus/issues/53320,Graceful shutdown and HTTP/2 is not using configuration,"`sendGoAwayForHttp2` in `GracefulShutdownFilter` relies on the default 30s delay from the Vert.x `shutdown()` method, see https://github.com/quarkusio/quarkus/discussions/53206#discussioncomment-16345997 ",delay,not_relevant,medium,"The issue describes a configuration/behavior problem with graceful shutdown and HTTP/2 in Quarkus where a method relies on default timing, but does not discuss energy consumption, memory leaks, CPU overhead, response time degradation, or other resource efficiency concerns.",not_relevant,
+quarkusio/quarkus,52014,https://github.com/quarkusio/quarkus/issues/52014,Micrometer extension warns about already registered Gauge for netty eventexecutor workers,"### Describe the bug
+
+Micrometer extension warns about already registered Gauge for netty eventexecutor workers. This doesn't happen with the latest released Quarkus 3.30.6
+
+There is mictrometer bump between 3.30 branch and main from 1.14.7 to 1.16.2, cc @brunobat 
+
+```
+[INFO] Running org.acme.GreetingResourceTest
+2026-01-15 14:45:33,303 WARN  [io.micrometer.core.instrument.MeterRegistry] (main) This Gauge has been already registered (MeterId{name='netty.eventexecutor.workers', tags=[]}), the re",Profile,profiling_benchmarking,medium,"This issue reports a warning from Micrometer (a metrics and monitoring library) about duplicate gauge registration for netty event executor workers, which relates to performance measurement and metric collection infrastructure rather than actual energy or resource efficiency problems.",profiling_benchmarking,
+quarkusio/quarkus,49905,https://github.com/quarkusio/quarkus/issues/49905,Avoid warnings about Unsafe usage by Netty on Java 24+,"### Describe the bug
+
+This relates to #39907 , but while that issue focuses on researching the best optimisations for Netty in the future, this one is strictly concerned about not scaring end users with a new warning.
+
+```
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by io.netty.util.internal.PlatformDependent0$2 (file:~/.m2/repository/io/netty/netty-common/4.1.124.Final/netty-common-4.1.124.Final.jar)
+WARNING",slow,cpu_consumption,medium,"The issue describes warnings from deprecated Unsafe method usage in Netty that lead to 'slow' behavior on Java 24+, which relates to CPU overhead from suboptimal memory allocation that can be addressed through JVM flags or library upgrades for better performance efficiency.",cpu_consumption,
+quarkusio/quarkus,48004,https://github.com/quarkusio/quarkus/issues/48004,`maven` integration test constantly failing in native mode,"### Describe the bug
+
+$title
+
+We see this in our nightly Mandrel CI runs: https://github.com/graalvm/mandrel/issues/812#issuecomment-2899696180
+
+but I can reproduce the failure locally with Mandrel for JDK 21, although it appears to be passing in the quarkus CI.
+
+### Expected behavior
+
+Test should be passing
+
+### Actual behavior
+
+Test fails with:
+
+```
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/",profile,profiling_benchmarking,medium,"The issue references a nightly CI profiling/benchmarking run (Mandrel CI) that is detecting a test failure in native mode, which relates to performance measurement and assessment of resource consumption in different execution contexts.",not_relevant,
+quarkusio/quarkus,47571,https://github.com/quarkusio/quarkus/issues/47571,Reflection-free serializers generated but not used by Jackson,"### Describe the bug
+
+I tried to enable [reflection-free serializers](https://quarkus.io/blog/quarkus-metaprogramming/) in a project. The serializers are generated but not used by Jackson.
+
+With some debugging info, I found that io.quarkus.resteasy.reactive.jackson.runtime.serialisers.GeneratedSerializersRegister.MappingModuleHolder#createMappingModule is invoked before io.quarkus.resteasy.reactive.jackson.runtime.ResteasyReactiveServerJacksonRecorder#recordGeneratedSerializer.
+
+### Expected beh",benchmark,profiling_benchmarking,medium,"The issue involves reflection-free serializers that are meant to improve performance, and the reporter uses the TechEmpower FrameworkBenchmarks to reproduce and verify the problem, which is a performance benchmarking context.",profiling_benchmarking,
+quarkusio/quarkus,45249,https://github.com/quarkusio/quarkus/issues/45249,Handling browser close while streaming response,"### Describe the bug
+
+Hi I have a problem with quarkus exceptions after what i think is browser closing data stream. Code below is a proxy, based on documentation on [quarkus s3 client - downloading asynchronously](https://docs.quarkiverse.io/quarkus-amazon-services/dev/amazon-s3.html#_going_asynchronous) . It's streaming video file from s3 to browser. There is also example with local filesystem. Streaming itself is working fine. What is the problem is exceptions in logs about closed channel/pip",delayed,computational_overhead,medium,"The issue describes unnecessary buffering and delayed processing of streamed data that causes resource waste; the workaround of adding artificial delays reduces exceptions, suggesting the root cause is computational overhead from handling rapid stream writes without proper backpressure management.",computational_overhead,
+prestodb/presto,15578,https://github.com/prestodb/presto/issues/15578,Sql blocked when using dynamic filter,"Hi, we are using **presto release241**, we deploy one node . we changed sql logical plan. For example : 
+
+**from presto cli, sql is:** 
+`select level, ip,md5 from opd.ycs.ycs where day = 20200702 and ip = '36.46.162.185';`
+
+**after our change ,sql is:**
+
+` WITH                                                   
+   tmptable5714857148 (ip, md5, level, day) AS (        
+    SELECT                                              
+      ip                                                
+    ,",Memory leak,not_relevant,medium,"The issue title mentions 'SQL blocked' but the body is incomplete/truncated and discusses query plan changes without any explicit reference to memory leaks, excessive resource consumption, or performance degradation; it appears to be about query execution blocking rather than a sustainability concern.",not_relevant,
+apache/beam,36438,https://github.com/apache/beam/issues/36438,[Bug]: IcebergIO Connection pool shut down error when writing to S3 with Glue catalog due to premature FileIO closure,"## Description
+
+Writing Iceberg files to S3 with AWS Glue Data Catalog fails with `IllegalStateException: Connection pool shut down` error starting in Beam v2.63. The pipeline works correctly in v2.62.
+
+## Environment
+- **Beam Version:** 2.63+
+- **Runner:** Direc Runner or Flink Runner
+- **Storage:** S3
+- **Catalog:** AWS Glue Data Catalog
+- **File Format:** Parquet
+
+## Steps to Reproduce
+1. Configure IcebergIO to write to S3 with AWS Glue Data Catalog
+2. Use Beam 2.63 or later
+3. Execute a pipe",Connection pool,computational_overhead,medium,"The issue describes a connection pool management problem where premature FileIO closure causes connection pool exhaustion, leading to computational overhead and resource contention when attempting to reuse connections for S3 operations.",computational_overhead,
+apache/beam,36338,https://github.com/apache/beam/issues/36338,[Task]: Support more ways than Maven Central to download jars for Python x-lang use cases,"### What needs to happen?
+
+Context:
+
+https://www.sonatype.com/blog/from-abuse-to-alignment-why-we-need-sustainable-open-source-infrastructure
+
+Errors Beam users could see:
+
+```
+RuntimeError: Unable to fetch remote job server jar at https://repo.maven.apache.org/maven2/org/apache/beam/beam-sdks-java-extensions-schemaio-expansion-service/2.63.0/beam-sdks-java-extensions-schemaio-expansion-service-2.63.0.jar: HTTP Error 403: Forbidden. If no Internet access at runtime, stage the jar at /root/.apach",sustainable,general_resource_waste,medium,"The issue addresses reducing dependency on a single Maven Central repository to avoid infrastructure strain and improve sustainability of open source infrastructure, which relates to general resource waste and efficiency rather than direct energy or performance metrics.",general_resource_waste,
+apache/beam,32211,https://github.com/apache/beam/issues/32211,[prism] Support OnWindowExpiry,"The callback for on window expiry is a special timer based callback that the runner triggers prior to garbage collection of a window's state and side inputs. This allows user code to clean up use or clean up state instead of losing it.
+
+The feature is notably used in the GroupIntoBatches transforms for the Java and Python SDKs.
+
+Garbage collection currently happens in a single phase, when watermarks are being updated.
+
+https://github.com/apache/beam/blob/master/sdks/go/pkg/beam/runners/pri",garbage collection|contention,general_resource_waste,medium,"The issue is about implementing OnWindowExpiry callback support to allow user code to clean up state before garbage collection, which is a resource management feature to prevent unnecessary state accumulation and improve overall efficiency.",general_resource_waste,
+apache/beam,30267,https://github.com/apache/beam/issues/30267,[Task]: Make non-benchmark  IT tests for MLTransform part of Python Postcommit suite.,"### What needs to happen?
+
+Currently the MLTransform tests are included in a benchmark suite, which might reduce visibility of test failures MLTransform functionality.
+
+### Issue Priority
+
+Priority: 3 (nice-to-have improvement)
+
+### Issue Components
+
+- [X] Component: Python SDK
+- [ ] Component: Java SDK
+- [ ] Component: Go SDK
+- [ ] Component: Typescript SDK
+- [ ] Component: IO connector
+- [ ] Component: Beam YAML
+- [ ] Component: Beam examples
+- [ ] Component: Beam playground
+- [ ] Component: B",benchmark,profiling_benchmarking,medium,"The issue discusses moving tests out of a benchmark suite to improve test visibility and reliability, which relates to benchmarking infrastructure and test measurement practices.",profiling_benchmarking,
+apache/beam,29971,https://github.com/apache/beam/issues/29971,[Bug]: FixedWindows not working for large Kafka topic,"### What happened?
+
+Hi,
+
+I am trying to read several topics from Kafka using a pipeline like the following. The pipeline runs on Google Dataflow.
+```
+    // Define pipeline
+    pipeline
+        .apply(
+            ""ReadFromKafka"",
+            KafkaIO.<String, String>read()
+                .withBootstrapServers(options.getBootstrapServers())
+                .withTopics(KafkaUtils.getKafkaTopics(options.getInputTopics()))
+                .withCreateTime(Duration.standardMinutes(options.",hang,responsiveness_degradation,medium,"The issue describes a 'hang' or unresponsive behavior when processing large Kafka topics with FixedWindows, which causes the pipeline to freeze or become unresponsive rather than addressing explicit energy or memory metrics.",responsiveness_degradation,
+apache/beam,28957,https://github.com/apache/beam/issues/28957,[Failing Test]: dataflow runner worker project test stuck causing Java PreCommit time out,"### What happened?
+
+It appears that PreCommit timeout happens more frequently recently.
+
+the succeeded job run after the timed out run shows the following tests are added, which suggests the stuck project is `runners:google-cloud-dataflow-java:worker`:
+
+Package | Duration | Fail | (diff) | Skip | (diff) | Pass | (diff) | Total | (diff)
+-- | -- | -- | -- | -- | -- | -- | -- | -- | --
+org.apache.beam.runners.dataflow.harness.test | 10 sec | 0 |   | 0 |   | 9 | +9 | 9 | +9
+org.apache.beam.ru",profiler,profiling_benchmarking,medium,"The issue describes a test timeout in a profiler-related test package (org.apache.beam.runners.dataflow.worker.profiler) and includes test execution metrics/benchmarking data, suggesting it involves performance measurement and assessment of test execution times.",not_relevant,
+apache/beam,28543,https://github.com/apache/beam/issues/28543,[Task][prism]: Support State API,"Under #29650.
+
+### What needs to happen?
+
+The state API is required for supporting Stateful Transforms.
+
+In particular, DoFns that use the State API are stateful transforms.
+
+The simplest way to ensure consistency with Stateful transforms is to have a single bundle process a given key at a time. This requires some additional rework and awareness of keys in the ElementManager around bundle scheduling. Further, it requires ensuring ""fusion breaks"" are inserted prior to the stateful DoFn, t",garbage collected,memory_consumption,medium,"The issue explicitly mentions memory leaks and cleanup of hacks that 'leak memory' in the context of State API support, making it relevant to memory consumption concerns.",memory_consumption,
+javalin/javalin,587,https://github.com/javalin/javalin/issues/587,Javalin startup messages on slow hardware,"**Actual behavior (the bug)**
+Probably quite minor, but there is an info message about not starting the javalin when running on a slow hardware like Rpi. Same binary on a proper computer doesn't prompt that. The application works correctly either way, but might be worth checking to avoid any future timing issues.
+
+```
+2118 [main] INFO io.javalin.Javalin -
+            __                      __ _
+           / /____ _ _   __ ____ _ / /(_)____
+      __  / // __ `/| | / // __ `// // // __ \
+",slow,responsiveness_degradation,medium,"The issue describes timing-sensitive behavior on slow hardware where startup messages are incorrectly triggered, indicating a responsiveness/timing problem rather than actual energy efficiency, resource consumption, or performance regression.",responsiveness_degradation,
+javalin/javalin,275,https://github.com/javalin/javalin/issues/275,hanging up,"**Actual behavior (the bug)**
+A description of what happened
+
+**Expected behavior**
+A description of what you expected to happen
+
+**To Reproduce**
+Steps to reproduce the behavior
+
+**Additional context**
+Add any other context about the bug here
+",hanging,not_relevant,medium,"The issue title 'hanging up' and empty/template body lack concrete technical details about resource consumption, performance degradation, or energy efficiency; it appears to be a placeholder issue without substantive information about the actual problem.",not_relevant,
